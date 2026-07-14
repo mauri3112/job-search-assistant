@@ -1,0 +1,2 @@
+Versioned HTML and CSS templates live in this module.
+

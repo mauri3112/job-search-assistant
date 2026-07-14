@@ -1,0 +1,11 @@
+#include "Branding.xcconfig"
+#include "Signing.xcconfig"
+#include? "Local.xcconfig"
+
+SWIFT_VERSION = 6.0
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_STRICT_CONCURRENCY = complete
+ENABLE_HARDENED_RUNTIME = YES
+DEAD_CODE_STRIPPING = YES
+SWIFT_COMPILATION_MODE = wholemodule
+

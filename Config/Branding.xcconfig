@@ -1,0 +1,11 @@
+PRODUCT_NAME = Job Search Assistant
+PRODUCT_MODULE_NAME = JobSearchAssistant
+APP_BUNDLE_IDENTIFIER = com.mauricio.JobSearchAssistant
+HELPER_BUNDLE_IDENTIFIER = com.mauricio.JobSearchAssistant.scheduler
+APP_GROUP_IDENTIFIER = group.com.mauricio.JobSearchAssistant
+KEYCHAIN_ACCESS_GROUP = $(AppIdentifierPrefix)com.mauricio.JobSearchAssistant.shared
+DMG_NAME = Job Search Assistant
+DEFAULT_OPENAI_MODEL = gpt-5.6-terra
+SUPPORT_URL = https:/$()/example.invalid/support
+PRIVACY_URL = https:/$()/example.invalid/privacy
+

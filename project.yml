@@ -1,0 +1,152 @@
+name: JobSearchAssistant
+options:
+  minimumXcodeGenVersion: 2.45.4
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+
+packages:
+  JobSearchKit:
+    path: .
+
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+
+targets:
+  JobSearchAssistant:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER)
+        PRODUCT_NAME: $(PRODUCT_NAME)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: $(PRODUCT_NAME)
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026
+        INFOPLIST_KEY_JSAAppGroupIdentifier: $(APP_GROUP_IDENTIFIER)
+        INFOPLIST_KEY_JSAKeychainAccessGroup: $(KEYCHAIN_ACCESS_GROUP)
+        INFOPLIST_KEY_JSADefaultOpenAIModel: $(DEFAULT_OPENAI_MODEL)
+        CODE_SIGN_ENTITLEMENTS: Config/JobSearchAssistant.entitlements
+        ENABLE_APP_SANDBOX: YES
+    dependencies:
+      - package: JobSearchKit
+        product: JobSearchDomain
+      - package: JobSearchKit
+        product: JobSearchPersistence
+      - package: JobSearchKit
+        product: JobSearchPlatform
+      - package: JobSearchKit
+        product: JobSearchAI
+      - package: JobSearchKit
+        product: JobSearchDocuments
+      - package: JobSearchKit
+        product: JobSearchDiscovery
+      - package: JobSearchKit
+        product: JobSearchApplications
+      - package: JobSearchKit
+        product: JobSearchScheduling
+      - target: JobSearchAssistantScheduler
+    postBuildScripts:
+      - name: Embed scheduler login item
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          HELPER_SOURCE="${BUILT_PRODUCTS_DIR}/JobSearchAssistantScheduler.app"
+          HELPER_DESTINATION="${TARGET_BUILD_DIR}/${WRAPPER_NAME}/Contents/Library/LoginItems"
+          mkdir -p "${HELPER_DESTINATION}"
+          rm -rf "${HELPER_DESTINATION}/JobSearchAssistantScheduler.app"
+          ditto "${HELPER_SOURCE}" "${HELPER_DESTINATION}/JobSearchAssistantScheduler.app"
+
+  JobSearchAssistantScheduler:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Scheduler
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: JobSearchAssistantScheduler
+        PRODUCT_BUNDLE_IDENTIFIER: $(HELPER_BUNDLE_IDENTIFIER)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Job Search Assistant Scheduler
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_JSAAppGroupIdentifier: $(APP_GROUP_IDENTIFIER)
+        INFOPLIST_KEY_JSAKeychainAccessGroup: $(KEYCHAIN_ACCESS_GROUP)
+        CODE_SIGN_ENTITLEMENTS: Config/JobSearchAssistantScheduler.entitlements
+        ENABLE_APP_SANDBOX: YES
+    dependencies:
+      - package: JobSearchKit
+        product: JobSearchDomain
+      - package: JobSearchKit
+        product: JobSearchPersistence
+      - package: JobSearchKit
+        product: JobSearchPlatform
+      - package: JobSearchKit
+        product: JobSearchAI
+      - package: JobSearchKit
+        product: JobSearchDiscovery
+      - package: JobSearchKit
+        product: JobSearchScheduling
+
+  JobSearchAssistantTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: AppTests
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    dependencies:
+      - target: JobSearchAssistant
+
+  JobSearchAssistantUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: AppUITests
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    dependencies:
+      - target: JobSearchAssistant
+
+schemes:
+  JobSearchAssistant:
+    build:
+      targets:
+        JobSearchAssistant: all
+        JobSearchAssistantScheduler: all
+        JobSearchAssistantTests: [test]
+        JobSearchAssistantUITests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - JobSearchAssistantTests
+        - JobSearchAssistantUITests
+    run:
+      config: Debug
+    archive:
+      config: Release
+

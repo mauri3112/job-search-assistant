@@ -1,0 +1,834 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09BA11172CADC89F107CBB10 /* JobSearchPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = FD90360D28604219AF963056 /* JobSearchPlatform */; };
+		122A456C25DD23BA8B57CD07 /* JobSearchApplications in Frameworks */ = {isa = PBXBuildFile; productRef = DF07CD3D0DB90D0DCFD716D7 /* JobSearchApplications */; };
+		137F50B170C7C5D3FC7BA85E /* JobSearchPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = C8754D7F6412FB868D87ED22 /* JobSearchPersistence */; };
+		2D151B11B006051DE92A8438 /* JobSearchScheduling in Frameworks */ = {isa = PBXBuildFile; productRef = 7F76EF17B329F55729C7F448 /* JobSearchScheduling */; };
+		30E3A96479F4C4A6E7971CDB /* AppSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89655F61C4BC675C7B822A8 /* AppSmokeTests.swift */; };
+		371D4F2531A8792E12E4DA12 /* JobSearchDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A6782B4F366D4EB0FC3198E0 /* JobSearchDomain */; };
+		47519F7425803CA044967D50 /* JobSearchPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = C12E180AD585F52C7C747014 /* JobSearchPersistence */; };
+		59D36D713B56C75AB2319D2E /* JobSearchDomain in Frameworks */ = {isa = PBXBuildFile; productRef = C0D70C9EA2988C9F0B03B0DE /* JobSearchDomain */; };
+		6295BA801AC3AB1FF30B1817 /* AppLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */; };
+		632DA5CCC9A842C359BD9E13 /* AppShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C986F6C928CDA80371BC0F /* AppShellView.swift */; };
+		72FCD8D6263304AEAB710902 /* JobSearchAI in Frameworks */ = {isa = PBXBuildFile; productRef = BCB9981061F608D6B7CACB49 /* JobSearchAI */; };
+		75C627B47304C8AD74B3F344 /* JobSearchAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */; };
+		8A0E01A33E12623A607F6F37 /* JobSearchPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = B1817CC06B41C8F53D698B41 /* JobSearchPlatform */; };
+		8A50DCEEDA2D7D10B108BEAF /* JobSearchAssistantScheduler.app in Resources */ = {isa = PBXBuildFile; fileRef = 8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A0BD1B0F83D26AFAEEB6506F /* JobSearchAssistantSchedulerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */; };
+		A9C901098E07E2B953F9D1C5 /* Branding.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299B6677B6276460A0696986 /* Branding.generated.swift */; };
+		AC25F3AAB92EB797A91C3C48 /* JobSearchDocuments in Frameworks */ = {isa = PBXBuildFile; productRef = 6F08EAC8E536687971022581 /* JobSearchDocuments */; };
+		BDA9E121ED12D2276884DD83 /* JobSearchScheduling in Frameworks */ = {isa = PBXBuildFile; productRef = A9AEC19198EB7C289001DA47 /* JobSearchScheduling */; };
+		D65D5F73D5DF4842B7D09E1D /* JobSearchAI in Frameworks */ = {isa = PBXBuildFile; productRef = 2451B2ACB6653F93409E0705 /* JobSearchAI */; };
+		E80F1D9BD28B0961092505BA /* JobSearchDiscovery in Frameworks */ = {isa = PBXBuildFile; productRef = 02AF8FE7B3D1FA3366475224 /* JobSearchDiscovery */; };
+		FC6B958D9357C7B20936380F /* JobSearchDiscovery in Frameworks */ = {isa = PBXBuildFile; productRef = C03833ACDE915FE7FD0E5999 /* JobSearchDiscovery */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3E317FEDEFC88200C6B825E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4E70E03224333AFDD4E029E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39F2D7D702ACA9EEAE7D69F5;
+			remoteInfo = JobSearchAssistant;
+		};
+		42967D348B06C71A00E0C012 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4E70E03224333AFDD4E029E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39F2D7D702ACA9EEAE7D69F5;
+			remoteInfo = JobSearchAssistant;
+		};
+		53EA4DAF55A5B1B4BA260C13 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4E70E03224333AFDD4E029E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2F46EF34112A4CC7ABA1039F;
+			remoteInfo = JobSearchAssistantScheduler;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchAssistantSchedulerApp.swift; sourceTree = "<group>"; };
+		2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchAssistantApp.swift; sourceTree = "<group>"; };
+		269D144DFFE4A2D74B18A81C /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		299B6677B6276460A0696986 /* Branding.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Branding.generated.swift; sourceTree = "<group>"; };
+		6713FD3CCCD0EC7FEDFA1A07 /* JobSearchAssistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobSearchAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		89C986F6C928CDA80371BC0F /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellView.swift; sourceTree = "<group>"; };
+		8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobSearchAssistantScheduler.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A89655F61C4BC675C7B822A8 /* AppSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSmokeTests.swift; sourceTree = "<group>"; };
+		D95ACB67EBEC188DC19A7222 /* job-search-assistant */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "job-search-assistant"; path = .; sourceTree = SOURCE_ROOT; };
+		DD303811CD878052E76941EE /* JobSearchAssistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobSearchAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchTests.swift; sourceTree = "<group>"; };
+		F4AD41EB6E70A22FFB8C0CDA /* JobSearchAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobSearchAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3830D872E97B0ADA43CB2B4C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59D36D713B56C75AB2319D2E /* JobSearchDomain in Frameworks */,
+				47519F7425803CA044967D50 /* JobSearchPersistence in Frameworks */,
+				09BA11172CADC89F107CBB10 /* JobSearchPlatform in Frameworks */,
+				72FCD8D6263304AEAB710902 /* JobSearchAI in Frameworks */,
+				E80F1D9BD28B0961092505BA /* JobSearchDiscovery in Frameworks */,
+				BDA9E121ED12D2276884DD83 /* JobSearchScheduling in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93E9646E49517575E4DBEF37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				371D4F2531A8792E12E4DA12 /* JobSearchDomain in Frameworks */,
+				137F50B170C7C5D3FC7BA85E /* JobSearchPersistence in Frameworks */,
+				8A0E01A33E12623A607F6F37 /* JobSearchPlatform in Frameworks */,
+				D65D5F73D5DF4842B7D09E1D /* JobSearchAI in Frameworks */,
+				AC25F3AAB92EB797A91C3C48 /* JobSearchDocuments in Frameworks */,
+				FC6B958D9357C7B20936380F /* JobSearchDiscovery in Frameworks */,
+				122A456C25DD23BA8B57CD07 /* JobSearchApplications in Frameworks */,
+				2D151B11B006051DE92A8438 /* JobSearchScheduling in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A2F5EFE0FF907C6CFA243D8 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				299B6677B6276460A0696986 /* Branding.generated.swift */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		3C97B23D51364CD9B42F4FF4 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */,
+				269D144DFFE4A2D74B18A81C /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		3F748CAE5788C1172FB35B03 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				D95ACB67EBEC188DC19A7222 /* job-search-assistant */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		47F52A78E83842C35423E0A4 /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				A89655F61C4BC675C7B822A8 /* AppSmokeTests.swift */,
+			);
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		778E0E0735D0E803F5C29655 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				89C986F6C928CDA80371BC0F /* AppShellView.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		9F5AA2ED5E2E25F463439D90 /* AppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */,
+			);
+			path = AppUITests;
+			sourceTree = "<group>";
+		};
+		D856743FAEE5290B5B019B51 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6713FD3CCCD0EC7FEDFA1A07 /* JobSearchAssistant.app */,
+				8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */,
+				DD303811CD878052E76941EE /* JobSearchAssistantTests.xctest */,
+				F4AD41EB6E70A22FFB8C0CDA /* JobSearchAssistantUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E44FCB9BBE9EF65A049F31F0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				778E0E0735D0E803F5C29655 /* Features */,
+				1A2F5EFE0FF907C6CFA243D8 /* Generated */,
+				2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E6867CF57FF0F374BA668186 /* Scheduler */ = {
+			isa = PBXGroup;
+			children = (
+				1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */,
+			);
+			path = Scheduler;
+			sourceTree = "<group>";
+		};
+		F9F726A5D2CB6FEADC91BD37 = {
+			isa = PBXGroup;
+			children = (
+				E44FCB9BBE9EF65A049F31F0 /* App */,
+				47F52A78E83842C35423E0A4 /* AppTests */,
+				9F5AA2ED5E2E25F463439D90 /* AppUITests */,
+				3C97B23D51364CD9B42F4FF4 /* Config */,
+				3F748CAE5788C1172FB35B03 /* Packages */,
+				E6867CF57FF0F374BA668186 /* Scheduler */,
+				D856743FAEE5290B5B019B51 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2F1FCC83A0753A6D36F03399 /* JobSearchAssistantUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24ED6600FC7506086538BE11 /* Build configuration list for PBXNativeTarget "JobSearchAssistantUITests" */;
+			buildPhases = (
+				A9231FAC9ED68B90382BADA9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9EDA43D3C8C552FD7241E8F7 /* PBXTargetDependency */,
+			);
+			name = JobSearchAssistantUITests;
+			packageProductDependencies = (
+			);
+			productName = JobSearchAssistantUITests;
+			productReference = F4AD41EB6E70A22FFB8C0CDA /* JobSearchAssistantUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		2F46EF34112A4CC7ABA1039F /* JobSearchAssistantScheduler */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E205DAFD6C602E828201CD4C /* Build configuration list for PBXNativeTarget "JobSearchAssistantScheduler" */;
+			buildPhases = (
+				CA89896A1EC44EEFC1BD5B16 /* Sources */,
+				3830D872E97B0ADA43CB2B4C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JobSearchAssistantScheduler;
+			packageProductDependencies = (
+				C0D70C9EA2988C9F0B03B0DE /* JobSearchDomain */,
+				C12E180AD585F52C7C747014 /* JobSearchPersistence */,
+				FD90360D28604219AF963056 /* JobSearchPlatform */,
+				BCB9981061F608D6B7CACB49 /* JobSearchAI */,
+				02AF8FE7B3D1FA3366475224 /* JobSearchDiscovery */,
+				A9AEC19198EB7C289001DA47 /* JobSearchScheduling */,
+			);
+			productName = JobSearchAssistantScheduler;
+			productReference = 8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */;
+			productType = "com.apple.product-type.application";
+		};
+		364C446D62304A9FEF9411C8 /* JobSearchAssistantTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B2C0BD448CC01D607E2631A5 /* Build configuration list for PBXNativeTarget "JobSearchAssistantTests" */;
+			buildPhases = (
+				EE7D926FBE0772571BFAE296 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2D65CFD572CA4A203D5283E /* PBXTargetDependency */,
+			);
+			name = JobSearchAssistantTests;
+			packageProductDependencies = (
+			);
+			productName = JobSearchAssistantTests;
+			productReference = DD303811CD878052E76941EE /* JobSearchAssistantTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		39F2D7D702ACA9EEAE7D69F5 /* JobSearchAssistant */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BDC92A555E362FE983633082 /* Build configuration list for PBXNativeTarget "JobSearchAssistant" */;
+			buildPhases = (
+				B0B62529300DE5B6181CC103 /* Sources */,
+				D93FEA6CC54669A614214EAD /* Resources */,
+				93E9646E49517575E4DBEF37 /* Frameworks */,
+				C6F153914C7DA1E98A0CD64C /* Embed scheduler login item */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				35439FB2B4C66151FB1EBCC7 /* PBXTargetDependency */,
+			);
+			name = JobSearchAssistant;
+			packageProductDependencies = (
+				A6782B4F366D4EB0FC3198E0 /* JobSearchDomain */,
+				C8754D7F6412FB868D87ED22 /* JobSearchPersistence */,
+				B1817CC06B41C8F53D698B41 /* JobSearchPlatform */,
+				2451B2ACB6653F93409E0705 /* JobSearchAI */,
+				6F08EAC8E536687971022581 /* JobSearchDocuments */,
+				C03833ACDE915FE7FD0E5999 /* JobSearchDiscovery */,
+				DF07CD3D0DB90D0DCFD716D7 /* JobSearchApplications */,
+				7F76EF17B329F55729C7F448 /* JobSearchScheduling */,
+			);
+			productName = JobSearchAssistant;
+			productReference = 6713FD3CCCD0EC7FEDFA1A07 /* JobSearchAssistant.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F4E70E03224333AFDD4E029E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2F1FCC83A0753A6D36F03399 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 39F2D7D702ACA9EEAE7D69F5;
+					};
+					2F46EF34112A4CC7ABA1039F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					364C446D62304A9FEF9411C8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					39F2D7D702ACA9EEAE7D69F5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2B0841C7548F11CD8B5F7CA2 /* Build configuration list for PBXProject "JobSearchAssistant" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F9F726A5D2CB6FEADC91BD37;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				08E5A2DC91A07DF927CE9CAD /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D856743FAEE5290B5B019B51 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				39F2D7D702ACA9EEAE7D69F5 /* JobSearchAssistant */,
+				2F46EF34112A4CC7ABA1039F /* JobSearchAssistantScheduler */,
+				364C446D62304A9FEF9411C8 /* JobSearchAssistantTests */,
+				2F1FCC83A0753A6D36F03399 /* JobSearchAssistantUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D93FEA6CC54669A614214EAD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A50DCEEDA2D7D10B108BEAF /* JobSearchAssistantScheduler.app in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C6F153914C7DA1E98A0CD64C /* Embed scheduler login item */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed scheduler login item";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\nHELPER_SOURCE=\"${BUILT_PRODUCTS_DIR}/JobSearchAssistantScheduler.app\"\nHELPER_DESTINATION=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}/Contents/Library/LoginItems\"\nmkdir -p \"${HELPER_DESTINATION}\"\nrm -rf \"${HELPER_DESTINATION}/JobSearchAssistantScheduler.app\"\nditto \"${HELPER_SOURCE}\" \"${HELPER_DESTINATION}/JobSearchAssistantScheduler.app\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A9231FAC9ED68B90382BADA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6295BA801AC3AB1FF30B1817 /* AppLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B62529300DE5B6181CC103 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				632DA5CCC9A842C359BD9E13 /* AppShellView.swift in Sources */,
+				A9C901098E07E2B953F9D1C5 /* Branding.generated.swift in Sources */,
+				75C627B47304C8AD74B3F344 /* JobSearchAssistantApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA89896A1EC44EEFC1BD5B16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0BD1B0F83D26AFAEEB6506F /* JobSearchAssistantSchedulerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE7D926FBE0772571BFAE296 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30E3A96479F4C4A6E7971CDB /* AppSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		35439FB2B4C66151FB1EBCC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2F46EF34112A4CC7ABA1039F /* JobSearchAssistantScheduler */;
+			targetProxy = 53EA4DAF55A5B1B4BA260C13 /* PBXContainerItemProxy */;
+		};
+		9EDA43D3C8C552FD7241E8F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39F2D7D702ACA9EEAE7D69F5 /* JobSearchAssistant */;
+			targetProxy = 42967D348B06C71A00E0C012 /* PBXContainerItemProxy */;
+		};
+		F2D65CFD572CA4A203D5283E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39F2D7D702ACA9EEAE7D69F5 /* JobSearchAssistant */;
+			targetProxy = 3E317FEDEFC88200C6B825E6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12F29A03B7A94E90E21CA422 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		14E2E12218377295DE2C79FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/JobSearchAssistant.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_JSAAppGroupIdentifier = "$(APP_GROUP_IDENTIFIER)";
+				INFOPLIST_KEY_JSADefaultOpenAIModel = "$(DEFAULT_OPENAI_MODEL)";
+				INFOPLIST_KEY_JSAKeychainAccessGroup = "$(KEYCHAIN_ACCESS_GROUP)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(PRODUCT_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		35ABACA95AD07D91AFB0B3AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = JobSearchAssistant;
+			};
+			name = Debug;
+		};
+		3C1AEBCAA9A8E968D6314E2F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 269D144DFFE4A2D74B18A81C /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/JobSearchAssistantScheduler.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Job Search Assistant Scheduler";
+				INFOPLIST_KEY_JSAAppGroupIdentifier = "$(APP_GROUP_IDENTIFIER)";
+				INFOPLIST_KEY_JSAKeychainAccessGroup = "$(KEYCHAIN_ACCESS_GROUP)";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HELPER_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = JobSearchAssistantScheduler;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		4E716E2A599D4C730AD69CA8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/JobSearchAssistantScheduler.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Job Search Assistant Scheduler";
+				INFOPLIST_KEY_JSAAppGroupIdentifier = "$(APP_GROUP_IDENTIFIER)";
+				INFOPLIST_KEY_JSAKeychainAccessGroup = "$(KEYCHAIN_ACCESS_GROUP)";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HELPER_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = JobSearchAssistantScheduler;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		59ECF63C3FF03863FDBC5F9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 269D144DFFE4A2D74B18A81C /* Release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = JobSearchAssistant;
+			};
+			name = Release;
+		};
+		A45EFDE21A14B0E80D0F0BBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JobSearchAssistant.app/Contents/MacOS/JobSearchAssistant";
+			};
+			name = Debug;
+		};
+		A47C0895E0800D23333D6715 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B090F2A3F5BE9DC480A72824 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 269D144DFFE4A2D74B18A81C /* Release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JobSearchAssistant.app/Contents/MacOS/JobSearchAssistant";
+			};
+			name = Release;
+		};
+		F668F0345249A8C444902575 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 269D144DFFE4A2D74B18A81C /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/JobSearchAssistant.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_JSAAppGroupIdentifier = "$(APP_GROUP_IDENTIFIER)";
+				INFOPLIST_KEY_JSADefaultOpenAIModel = "$(DEFAULT_OPENAI_MODEL)";
+				INFOPLIST_KEY_JSAKeychainAccessGroup = "$(KEYCHAIN_ACCESS_GROUP)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(PRODUCT_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		24ED6600FC7506086538BE11 /* Build configuration list for PBXNativeTarget "JobSearchAssistantUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35ABACA95AD07D91AFB0B3AB /* Debug */,
+				59ECF63C3FF03863FDBC5F9D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2B0841C7548F11CD8B5F7CA2 /* Build configuration list for PBXProject "JobSearchAssistant" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A47C0895E0800D23333D6715 /* Debug */,
+				12F29A03B7A94E90E21CA422 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B2C0BD448CC01D607E2631A5 /* Build configuration list for PBXNativeTarget "JobSearchAssistantTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A45EFDE21A14B0E80D0F0BBB /* Debug */,
+				B090F2A3F5BE9DC480A72824 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BDC92A555E362FE983633082 /* Build configuration list for PBXNativeTarget "JobSearchAssistant" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14E2E12218377295DE2C79FB /* Debug */,
+				F668F0345249A8C444902575 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E205DAFD6C602E828201CD4C /* Build configuration list for PBXNativeTarget "JobSearchAssistantScheduler" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E716E2A599D4C730AD69CA8 /* Debug */,
+				3C1AEBCAA9A8E968D6314E2F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		08E5A2DC91A07DF927CE9CAD /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		02AF8FE7B3D1FA3366475224 /* JobSearchDiscovery */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchDiscovery;
+		};
+		2451B2ACB6653F93409E0705 /* JobSearchAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchAI;
+		};
+		6F08EAC8E536687971022581 /* JobSearchDocuments */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchDocuments;
+		};
+		7F76EF17B329F55729C7F448 /* JobSearchScheduling */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchScheduling;
+		};
+		A6782B4F366D4EB0FC3198E0 /* JobSearchDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchDomain;
+		};
+		A9AEC19198EB7C289001DA47 /* JobSearchScheduling */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchScheduling;
+		};
+		B1817CC06B41C8F53D698B41 /* JobSearchPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchPlatform;
+		};
+		BCB9981061F608D6B7CACB49 /* JobSearchAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchAI;
+		};
+		C03833ACDE915FE7FD0E5999 /* JobSearchDiscovery */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchDiscovery;
+		};
+		C0D70C9EA2988C9F0B03B0DE /* JobSearchDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchDomain;
+		};
+		C12E180AD585F52C7C747014 /* JobSearchPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchPersistence;
+		};
+		C8754D7F6412FB868D87ED22 /* JobSearchPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchPersistence;
+		};
+		DF07CD3D0DB90D0DCFD716D7 /* JobSearchApplications */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchApplications;
+		};
+		FD90360D28604219AF963056 /* JobSearchPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JobSearchPlatform;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F4E70E03224333AFDD4E029E /* Project object */;
+}

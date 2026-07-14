@@ -1,0 +1,2 @@
+Versioned prompt and schema resources live in this module.
+
