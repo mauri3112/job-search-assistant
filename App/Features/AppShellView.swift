@@ -1,71 +1,71 @@
 import SwiftUI
 
-enum AppDestination: String, CaseIterable, Identifiable {
-    case profile = "Profile"
-    case jobSearch = "Job Search"
-    case settings = "Settings"
-
-    var id: String { rawValue }
-
-    var systemImage: String {
-        switch self {
-        case .profile: "person.text.rectangle"
-        case .jobSearch: "briefcase"
-        case .settings: "gearshape"
-        }
-    }
-}
-
 struct AppShellView: View {
-    @State private var selection: AppDestination? = .profile
+    @Bindable var model: AppViewModel
 
     var body: some View {
         NavigationSplitView {
             VStack(spacing: 0) {
-                List(selection: $selection) {
+                List(selection: $model.destination) {
                     ForEach([AppDestination.profile, .jobSearch]) { destination in
                         Label(destination.rawValue, systemImage: destination.systemImage)
                             .tag(destination)
+                            .accessibilityIdentifier("sidebar.\(destination.rawValue)")
                     }
                 }
+                .listStyle(.sidebar)
                 Divider()
                 Button {
-                    selection = .settings
+                    model.select(.settings)
                 } label: {
-                    Label("Settings", systemImage: AppDestination.settings.systemImage)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack {
+                        Label("Settings", systemImage: AppDestination.settings.systemImage)
+                        Spacer()
+                        Text("⌘,")
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .contentShape(Rectangle())
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.plain)
-                .padding()
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(model.destination == .settings ? Color.accentColor.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 7))
+                .padding(8)
                 .keyboardShortcut(",", modifiers: .command)
+                .help("Open Settings")
+                .accessibilityIdentifier("sidebar.Settings")
             }
-            .navigationSplitViewColumnWidth(min: 190, ideal: 220)
+            .navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 280)
         } detail: {
             destinationView
+                .id(model.destination)
         }
+        .preferredColorScheme(preferredColorScheme)
     }
 
     @ViewBuilder
     private var destinationView: some View {
-        switch selection ?? .profile {
+        switch model.destination {
         case .profile:
-            ContentUnavailableView(
-                "Add your professional documents",
-                systemImage: "doc.badge.plus",
-                description: Text("Import one or more CVs to build your local profile.")
-            )
+            ProfileView(model: model.profile)
         case .jobSearch:
-            ContentUnavailableView(
-                "No searches yet",
-                systemImage: "briefcase",
-                description: Text("Complete your profile and configure search preferences first.")
+            JobSearchView(
+                model: model.jobSearch,
+                profile: model.profile,
+                applications: model.applications
             )
         case .settings:
-            ContentUnavailableView(
-                "Settings",
-                systemImage: "gearshape",
-                description: Text("Configure OpenAI, output files, privacy, and scheduling.")
-            )
+            SettingsView(model: model.settings)
+        }
+    }
+
+    private var preferredColorScheme: ColorScheme? {
+        switch model.settings.appearance {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
         }
     }
 }
