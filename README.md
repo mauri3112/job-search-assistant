@@ -45,3 +45,7 @@ NOTARYTOOL_PROFILE=job-search-assistant ./Scripts/release.sh
 ```
 
 The second path additionally requires an Apple Developer team, registered identifiers/entitlements, a Developer ID Application certificate, and a `notarytool` Keychain profile.
+
+## License
+
+Job Search Assistant is available under the [MIT License](LICENSE).
