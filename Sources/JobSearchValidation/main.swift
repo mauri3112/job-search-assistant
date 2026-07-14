@@ -14,9 +14,9 @@ guard JobSearchDomainModule.schemaVersion == 1 else {
 
 _ = JobSearchPersistenceModule.self
 _ = JobSearchPlatformModule.self
-_ = JobSearchAIModule.self
+_ = ModelCapabilityManifest.current
 _ = JobSearchDocumentsModule.self
-_ = JobSearchDiscoveryModule.self
+_ = URLCanonicalizer()
 _ = JobSearchApplicationsModule.self
 _ = JobSearchSchedulingModule.self
 
