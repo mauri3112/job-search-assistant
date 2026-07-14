@@ -29,6 +29,7 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .accessibilityIdentifier("settings.view")
+        .task { await model.load() }
     }
 
     private var openAISection: some View {
@@ -39,14 +40,18 @@ struct SettingsView: View {
                         Label("API key stored in Keychain", systemImage: "checkmark.shield.fill")
                             .foregroundStyle(.green)
                         Spacer()
-                        Button("Remove", role: .destructive) { model.removeAPIKey() }
+                        Button("Remove", role: .destructive) {
+                            Task { await model.removeAPIKey() }
+                        }
                     }
                 } else {
                     HStack {
                         SecureField("OpenAI API key", text: $model.apiKeyDraft)
                             .textFieldStyle(.roundedBorder)
                             .accessibilityIdentifier("settings.apiKey")
-                        Button("Save") { model.saveAPIKey() }
+                        Button("Save") {
+                            Task { await model.saveAPIKey() }
+                        }
                             .disabled(model.apiKeyDraft.isEmpty)
                             .accessibilityIdentifier("settings.apiKey.save")
                     }
@@ -66,20 +71,44 @@ struct SettingsView: View {
                 HStack {
                     connectionLabel
                     Spacer()
-                    Button("Refresh models") {
-                        if !model.availableModels.contains("gpt-5-mini") {
-                            model.availableModels.append("gpt-5-mini")
+                    Button {
+                        Task { await model.refreshModels() }
+                    } label: {
+                        if model.modelRefreshState == .refreshing {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Text("Refresh models")
                         }
-                        model.bannerMessage = "Accessible model list refreshed."
                     }
+                    .disabled(!model.hasStoredAPIKey || model.modelRefreshState == .refreshing)
                     .help("Refresh model identifiers available to this API key")
+                    .accessibilityIdentifier("settings.models.refresh")
                     Button("Test Connection") {
                         Task { await model.testConnection() }
                     }
                     .disabled(model.connectionState == .testing)
                     .accessibilityIdentifier("settings.connection.test")
                 }
+                modelRefreshLabel
             }
+        }
+    }
+
+    @ViewBuilder
+    private var modelRefreshLabel: some View {
+        switch model.modelRefreshState {
+        case .idle, .refreshing:
+            EmptyView()
+        case let .refreshed(count):
+            Label("Loaded \(count) model identifiers from OpenAI", systemImage: "arrow.clockwise.circle.fill")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case let .failed(message):
+            Label(message, systemImage: "xmark.octagon.fill")
+                .font(.callout)
+                .foregroundStyle(.red)
+                .accessibilityIdentifier("settings.models.error")
         }
     }
 
@@ -92,8 +121,16 @@ struct SettingsView: View {
         case .testing:
             HStack { ProgressView().controlSize(.small); Text("Testing authentication and structured output…") }
         case .connected:
-            Label("Authentication and structured output available", systemImage: "checkmark.circle.fill")
+            if let summary = model.connectionSummary {
+                Label(
+                    "Connected with \(summary.model) · \(summary.availableModelCount) models · \(summary.inputTokens + summary.outputTokens) probe tokens",
+                    systemImage: "checkmark.circle.fill"
+                )
                 .foregroundStyle(.green)
+            } else {
+                Label("Authentication and structured output available", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            }
         case let .failed(message):
             Label(message, systemImage: "xmark.octagon.fill")
                 .foregroundStyle(.red)
@@ -136,8 +173,10 @@ struct SettingsView: View {
     private var schedulingSection: some View {
         SettingsCard(title: "Scheduling", systemImage: "calendar.badge.clock") {
             VStack(alignment: .leading, spacing: 12) {
-                Toggle("Run scheduled discovery and analysis", isOn: $model.schedulingEnabled)
+                Toggle("Run scheduled discovery and analysis", isOn: schedulingBinding)
+                    .disabled(model.schedulingState.isBusy || !canConfigureScheduling)
                     .accessibilityIdentifier("settings.schedule.enabled")
+                schedulingStatusLabel
                 HStack {
                     DatePicker("Preferred time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
                         .disabled(!model.schedulingEnabled)
@@ -159,13 +198,59 @@ struct SettingsView: View {
                     }
                 }
                 InlineBanner(
-                    message: "Background scheduling requires a signed login helper. Unsigned builds perform at most one overdue catch-up search when the app opens.",
+                    message: "Background scheduling uses the signed login helper and remains best-effort when macOS is asleep or conserving energy.",
                     systemImage: "info.circle.fill",
                     tint: .blue
                 )
                 Text("Scheduled work is limited to public job discovery and fit analysis. It never generates letters, prepares folders, or submits applications.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var schedulingBinding: Binding<Bool> {
+        Binding(
+            get: { model.schedulingEnabled },
+            set: { enabled in Task { await model.setSchedulingEnabled(enabled) } }
+        )
+    }
+
+    private var canConfigureScheduling: Bool {
+        if case .unavailable = model.schedulingState { return false }
+        return true
+    }
+
+    @ViewBuilder
+    private var schedulingStatusLabel: some View {
+        switch model.schedulingState {
+        case .checking:
+            HStack { ProgressView().controlSize(.small); Text("Checking embedded scheduler helper…") }
+                .foregroundStyle(.secondary)
+        case .registering:
+            HStack { ProgressView().controlSize(.small); Text("Updating Login Items…") }
+        case .enabled:
+            Label("Scheduler login item enabled", systemImage: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+        case .notRegistered:
+            Label("Scheduler login item is not registered", systemImage: "circle")
+                .foregroundStyle(.secondary)
+        case .requiresApproval:
+            VStack(alignment: .leading, spacing: 6) {
+                Label("Approval required in System Settings → General → Login Items", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Button("Refresh approval status") { model.refreshSchedulingStatus() }
+                    .controlSize(.small)
+            }
+        case let .unavailable(message):
+            Label(message, systemImage: "nosign")
+                .foregroundStyle(.secondary)
+        case let .failed(message):
+            VStack(alignment: .leading, spacing: 6) {
+                Label(message, systemImage: "xmark.octagon.fill")
+                    .foregroundStyle(.red)
+                Button("Retry status check") { model.refreshSchedulingStatus() }
+                    .controlSize(.small)
             }
         }
     }

@@ -417,6 +417,34 @@ enum ConnectionState: Equatable, Sendable {
     case failed(String)
 }
 
+enum ModelRefreshState: Equatable, Sendable {
+    case idle
+    case refreshing
+    case refreshed(Int)
+    case failed(String)
+}
+
+enum SchedulingRegistrationState: Equatable, Sendable {
+    case checking
+    case registering
+    case enabled
+    case notRegistered
+    case requiresApproval
+    case unavailable(String)
+    case failed(String)
+
+    var isBusy: Bool {
+        self == .checking || self == .registering
+    }
+}
+
+struct ConnectionProbeSummary: Equatable, Sendable {
+    let model: String
+    let availableModelCount: Int
+    let inputTokens: Int
+    let outputTokens: Int
+}
+
 enum AppAppearance: String, CaseIterable, Identifiable, Sendable {
     case system = "System"
     case light = "Light"

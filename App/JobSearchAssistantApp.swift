@@ -3,7 +3,7 @@ import SwiftUI
 @main
 @MainActor
 struct JobSearchAssistantApp: App {
-    @State private var model = AppViewModel.preview()
+    @State private var model = AppViewModel.applicationDefault()
 
     var body: some Scene {
         WindowGroup(Branding.productName) {
@@ -29,4 +29,3 @@ struct JobSearchAssistantApp: App {
         }
     }
 }
-

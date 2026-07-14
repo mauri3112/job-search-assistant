@@ -23,12 +23,20 @@ final class AppViewModel {
     init(services: PresentationServices) {
         profile = ProfileViewModel(service: services.profile)
         jobSearch = JobSearchViewModel(service: services.jobSearch)
-        settings = SettingsViewModel()
+        settings = SettingsViewModel(service: services.settings)
         applications = ApplicationPreparationViewModel(service: services.applications)
     }
 
     static func preview() -> AppViewModel {
         AppViewModel(services: .preview)
+    }
+
+    static func live() -> AppViewModel {
+        AppViewModel(services: .live)
+    }
+
+    static func applicationDefault(arguments: [String] = ProcessInfo.processInfo.arguments) -> AppViewModel {
+        arguments.contains("--ui-testing") ? preview() : live()
     }
 
     func select(_ destination: AppDestination) {
@@ -521,38 +529,120 @@ final class SettingsViewModel {
     var selectedModel = Branding.defaultOpenAIModel
     var availableModels = [Branding.defaultOpenAIModel, "gpt-5", "gpt-4.1"]
     var connectionState: ConnectionState = .notTested
+    var connectionSummary: ConnectionProbeSummary?
+    var modelRefreshState: ModelRefreshState = .idle
     var outputLocation = "~/Documents/Applications"
     var appearance: AppAppearance = .system
     var allowDiagnostics = true
     var keepSearchHistory = true
     var schedulingEnabled = false
+    var schedulingState: SchedulingRegistrationState = .checking
     var scheduleTime = Date.now
     var scheduleWeekdays: Set<Int> = [2, 4]
     var bannerMessage: String?
+    private(set) var hasLoaded = false
 
-    func saveAPIKey() {
+    private let service: any SettingsPresentationService
+
+    init(service: any SettingsPresentationService) {
+        self.service = service
+    }
+
+    func load() async {
+        guard !hasLoaded else { return }
+        do {
+            hasStoredAPIKey = try await service.hasAPIKey()
+        } catch {
+            connectionState = .failed(settingsMessage(for: error))
+        }
+        schedulingState = service.schedulingStatus()
+        schedulingEnabled = schedulingState == .enabled
+        hasLoaded = true
+    }
+
+    func saveAPIKey() async {
         let normalized = apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard normalized.hasPrefix("sk-") && normalized.count > 8 else {
             connectionState = .failed("Enter a valid OpenAI API key.")
             return
         }
-        hasStoredAPIKey = true
-        apiKeyDraft = ""
-        connectionState = .notTested
-        bannerMessage = "API key saved securely."
+        do {
+            try await service.saveAPIKey(normalized)
+            hasStoredAPIKey = true
+            apiKeyDraft = ""
+            connectionState = .notTested
+            connectionSummary = nil
+            bannerMessage = "API key saved securely in macOS Keychain."
+        } catch {
+            connectionState = .failed(settingsMessage(for: error))
+        }
     }
 
-    func removeAPIKey() {
-        hasStoredAPIKey = false
-        apiKeyDraft = ""
-        connectionState = .notTested
-        bannerMessage = "API key removed."
+    func removeAPIKey() async {
+        do {
+            try await service.deleteAPIKey()
+            hasStoredAPIKey = false
+            apiKeyDraft = ""
+            connectionState = .notTested
+            connectionSummary = nil
+            bannerMessage = "API key removed from macOS Keychain."
+        } catch {
+            connectionState = .failed(settingsMessage(for: error))
+        }
     }
 
     func testConnection() async {
         connectionState = .testing
-        try? await Task.sleep(for: .milliseconds(260))
-        connectionState = hasStoredAPIKey ? .connected : .failed("Save an API key before testing.")
+        connectionSummary = nil
+        do {
+            connectionSummary = try await service.testConnection(model: selectedModel)
+            connectionState = .connected
+        } catch {
+            connectionState = .failed(settingsMessage(for: error))
+        }
+    }
+
+    func refreshModels() async {
+        modelRefreshState = .refreshing
+        do {
+            let models = try await service.listModels()
+            availableModels = models
+            if !models.contains(selectedModel), let first = models.first {
+                selectedModel = first
+            }
+            modelRefreshState = .refreshed(models.count)
+            bannerMessage = "Refreshed \(models.count) accessible OpenAI model\(models.count == 1 ? "" : "s")."
+        } catch {
+            modelRefreshState = .failed(settingsMessage(for: error))
+        }
+    }
+
+    func setSchedulingEnabled(_ enabled: Bool) async {
+        schedulingState = .registering
+        do {
+            schedulingState = try service.setSchedulingEnabled(enabled)
+            schedulingEnabled = schedulingState == .enabled
+            switch schedulingState {
+            case .enabled:
+                bannerMessage = "Scheduled discovery is enabled."
+            case .notRegistered:
+                bannerMessage = "Scheduled discovery is disabled."
+            case .requiresApproval:
+                bannerMessage = "Approve Job Search Assistant in System Settings → General → Login Items."
+            case let .unavailable(message), let .failed(message):
+                bannerMessage = message
+            case .checking, .registering:
+                break
+            }
+        } catch {
+            schedulingState = .failed(settingsMessage(for: error))
+            schedulingEnabled = false
+        }
+    }
+
+    func refreshSchedulingStatus() {
+        schedulingState = service.schedulingStatus()
+        schedulingEnabled = schedulingState == .enabled
     }
 
     func chooseOutputFolder() {
@@ -566,5 +656,14 @@ final class SettingsViewModel {
 
     func deleteLocalData() {
         bannerMessage = "Local search history and drafts were deleted."
+    }
+
+    private func settingsMessage(for error: any Error) -> String {
+        if let localized = error as? any LocalizedError,
+           let description = localized.errorDescription,
+           !description.isEmpty {
+            return description
+        }
+        return "The settings operation failed: \(error.localizedDescription)"
     }
 }

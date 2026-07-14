@@ -14,15 +14,36 @@ protocol ApplicationPresentationService: Sendable {
     func build(_ draft: PreparationDraft) -> AsyncThrowingStream<ApplicationBuildEvent, any Error>
 }
 
-struct PresentationServices: Sendable {
+@MainActor
+protocol SettingsPresentationService: Sendable {
+    func hasAPIKey() async throws -> Bool
+    func saveAPIKey(_ key: String) async throws
+    func deleteAPIKey() async throws
+    func listModels() async throws -> [String]
+    func testConnection(model: String) async throws -> ConnectionProbeSummary
+    func schedulingStatus() -> SchedulingRegistrationState
+    func setSchedulingEnabled(_ enabled: Bool) throws -> SchedulingRegistrationState
+}
+
+struct PresentationServices {
     let profile: any ProfilePresentationService
     let jobSearch: any JobSearchPresentationService
     let applications: any ApplicationPresentationService
+    let settings: any SettingsPresentationService
 
     static let preview = PresentationServices(
         profile: MockProfilePresentationService(),
         jobSearch: MockJobSearchPresentationService(),
-        applications: MockApplicationPresentationService()
+        applications: MockApplicationPresentationService(),
+        settings: MockSettingsPresentationService()
+    )
+
+    @MainActor
+    static let live = PresentationServices(
+        profile: MockProfilePresentationService(),
+        jobSearch: MockJobSearchPresentationService(),
+        applications: MockApplicationPresentationService(),
+        settings: SystemSettingsPresentationService()
     )
 }
 
@@ -144,6 +165,55 @@ struct MockApplicationPresentationService: ApplicationPresentationService {
                 continuation.finish()
             }
             continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+}
+
+@MainActor
+final class MockSettingsPresentationService: SettingsPresentationService {
+    private var storedKey: String?
+    private var isScheduled = false
+
+    func hasAPIKey() async throws -> Bool {
+        storedKey != nil
+    }
+
+    func saveAPIKey(_ key: String) async throws {
+        storedKey = key
+    }
+
+    func deleteAPIKey() async throws {
+        storedKey = nil
+    }
+
+    func listModels() async throws -> [String] {
+        [Branding.defaultOpenAIModel, "gpt-5", "gpt-4.1", "gpt-5-mini"]
+    }
+
+    func testConnection(model: String) async throws -> ConnectionProbeSummary {
+        guard storedKey != nil else { throw PresentationSettingsError.missingAPIKey }
+        try await Task.sleep(for: .milliseconds(180))
+        return ConnectionProbeSummary(model: model, availableModelCount: 4, inputTokens: 18, outputTokens: 4)
+    }
+
+    func schedulingStatus() -> SchedulingRegistrationState {
+        isScheduled ? .enabled : .notRegistered
+    }
+
+    func setSchedulingEnabled(_ enabled: Bool) throws -> SchedulingRegistrationState {
+        isScheduled = enabled
+        return schedulingStatus()
+    }
+}
+
+enum PresentationSettingsError: LocalizedError {
+    case missingAPIKey
+    case invalidAPIKey
+
+    var errorDescription: String? {
+        switch self {
+        case .missingAPIKey: "Save an OpenAI API key before making this request."
+        case .invalidAPIKey: "Enter a valid OpenAI API key."
         }
     }
 }

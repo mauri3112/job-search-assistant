@@ -71,19 +71,48 @@ final class AppSmokeTests: XCTestCase {
         XCTAssertEqual(model.history.first?.version, (oldVersion ?? 0) + 1)
     }
 
-    func testSettingsRejectsMalformedAPIKeyAndNeverKeepsDraftAfterSave() {
+    func testSettingsRejectsMalformedAPIKeyAndNeverKeepsDraftAfterSave() async {
         let model = AppViewModel.preview().settings
         model.apiKeyDraft = "not-a-key"
-        model.saveAPIKey()
+        await model.saveAPIKey()
         XCTAssertFalse(model.hasStoredAPIKey)
         guard case .failed = model.connectionState else {
             return XCTFail("Expected invalid key state")
         }
 
         model.apiKeyDraft = "sk-test-only-value"
-        model.saveAPIKey()
+        await model.saveAPIKey()
         XCTAssertTrue(model.hasStoredAPIKey)
         XCTAssertTrue(model.apiKeyDraft.isEmpty)
+    }
+
+    func testPreviewSchedulingRegistrationTracksToggle() async {
+        let model = AppViewModel.preview().settings
+        await model.load()
+        XCTAssertEqual(model.schedulingState, .notRegistered)
+
+        await model.setSchedulingEnabled(true)
+        XCTAssertTrue(model.schedulingEnabled)
+        XCTAssertEqual(model.schedulingState, .enabled)
+
+        await model.setSchedulingEnabled(false)
+        XCTAssertFalse(model.schedulingEnabled)
+        XCTAssertEqual(model.schedulingState, .notRegistered)
+    }
+
+    func testPreviewModelRefreshAndStructuredProbeUseInjectedService() async {
+        let model = AppViewModel.preview().settings
+        model.apiKeyDraft = "sk-test-only-value"
+        await model.saveAPIKey()
+
+        await model.refreshModels()
+        XCTAssertEqual(model.modelRefreshState, .refreshed(4))
+        XCTAssertTrue(model.availableModels.contains("gpt-5-mini"))
+
+        await model.testConnection()
+        XCTAssertEqual(model.connectionState, .connected)
+        XCTAssertEqual(model.connectionSummary?.model, Branding.defaultOpenAIModel)
+        XCTAssertEqual(model.connectionSummary?.availableModelCount, 4)
     }
 
     func testDocumentControlsMutateMockLibrary() {
