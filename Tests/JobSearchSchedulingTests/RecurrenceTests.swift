@@ -1,7 +1,8 @@
 import Foundation
-import XCTest
 import JobSearchDomain
 import JobSearchPersistence
+import XCTest
+
 @testable import JobSearchScheduling
 
 final class RecurrenceTests: XCTestCase {
@@ -10,9 +11,10 @@ final class RecurrenceTests: XCTestCase {
     private func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute: Int) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = berlin
-        return calendar.date(from: DateComponents(
-            timeZone: berlin, year: year, month: month, day: day, hour: hour, minute: minute
-        ))!
+        return calendar.date(
+            from: DateComponents(
+                timeZone: berlin, year: year, month: month, day: day, hour: hour, minute: minute
+            ))!
     }
 
     private func schedule(
@@ -112,12 +114,14 @@ final class ScheduleCoordinatorTests: XCTestCase {
         let zone = TimeZone(identifier: "Europe/Berlin")!
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        let created = calendar.date(from: DateComponents(
-            timeZone: zone, year: 2026, month: 7, day: 13, hour: 0
-        ))!
-        let now = calendar.date(from: DateComponents(
-            timeZone: zone, year: 2026, month: 7, day: 14, hour: 12
-        ))!
+        let created = calendar.date(
+            from: DateComponents(
+                timeZone: zone, year: 2026, month: 7, day: 13, hour: 0
+            ))!
+        let now = calendar.date(
+            from: DateComponents(
+                timeZone: zone, year: 2026, month: 7, day: 14, hour: 12
+            ))!
         let schedule = try SearchSchedule(
             configurationID: .init(), weekdays: [.tuesday],
             localTime: LocalTime(hour: 8, minute: 0),

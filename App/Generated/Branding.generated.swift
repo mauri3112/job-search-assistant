@@ -9,4 +9,3 @@ enum Branding {
     static let supportURL = URL(string: "https://example.invalid/support")!
     static let privacyURL = URL(string: "https://example.invalid/privacy")!
 }
-

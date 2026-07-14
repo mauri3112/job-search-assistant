@@ -70,25 +70,45 @@ final class ProfileViewModel {
         self.service = service
         let locationID = UUID()
         let initialDocuments = [
-            ProfileDocument(name: "Product Engineer CV.pdf", kind: .cv, detail: "4 pages · extracted", isPrimary: true, tags: ["English", "Product"]),
-            ProfileDocument(name: "Technical CV.pdf", kind: .cv, detail: "3 pages · extracted", tags: ["English", "Engineering"]),
-            ProfileDocument(name: "Recommendation.pdf", kind: .supporting, detail: "2 pages · extracted", tags: ["Reference"]),
+            ProfileDocument(
+                name: "Product Engineer CV.pdf", kind: .cv, detail: "4 pages · extracted", isPrimary: true,
+                tags: ["English", "Product"]),
+            ProfileDocument(
+                name: "Technical CV.pdf", kind: .cv, detail: "3 pages · extracted", tags: ["English", "Engineering"]),
+            ProfileDocument(
+                name: "Recommendation.pdf", kind: .supporting, detail: "2 pages · extracted", tags: ["Reference"]),
         ]
         documents = initialDocuments
         selectedDocumentID = initialDocuments.first?.id
         fields = [
-            ProfileField(label: "Headline", value: "Senior Product Engineer", authority: .userConfirmed, confidence: 1, evidence: "Confirmed in profile editor"),
-            ProfileField(label: "Location", value: "Hamburg, Germany", authority: .extracted, confidence: 0.91, evidence: "Product Engineer CV.pdf, page 1"),
-            ProfileField(label: "Core skills", value: "Swift, SwiftUI, product strategy, accessibility", authority: .extracted, confidence: 0.96, evidence: "Technical CV.pdf, pages 1–2"),
-            ProfileField(id: locationID, label: "Work preference", value: "Hybrid or remote", authority: .inferred, confidence: 0.72, evidence: "Inferred from recent roles"),
+            ProfileField(
+                label: "Headline", value: "Senior Product Engineer", authority: .userConfirmed, confidence: 1,
+                evidence: "Confirmed in profile editor"),
+            ProfileField(
+                label: "Location", value: "Hamburg, Germany", authority: .extracted, confidence: 0.91,
+                evidence: "Product Engineer CV.pdf, page 1"),
+            ProfileField(
+                label: "Core skills", value: "Swift, SwiftUI, product strategy, accessibility", authority: .extracted,
+                confidence: 0.96, evidence: "Technical CV.pdf, pages 1–2"),
+            ProfileField(
+                id: locationID, label: "Work preference", value: "Hybrid or remote", authority: .inferred,
+                confidence: 0.72, evidence: "Inferred from recent roles"),
         ]
         messages = [
-            ChatMessage(role: .assistant, text: "Ask about your profile or tell me what needs correcting. I will propose changes for review rather than editing confirmed facts silently."),
+            ChatMessage(
+                role: .assistant,
+                text:
+                    "Ask about your profile or tell me what needs correcting. I will propose changes for review rather than editing confirmed facts silently."
+            )
         ]
         history = [
             ProfileVersion(version: 3, summary: "Confirmed headline and primary CV", source: "Manual edit"),
-            ProfileVersion(version: 2, createdAt: .now.addingTimeInterval(-86_400), summary: "Added technical skills", source: "Document scan"),
-            ProfileVersion(version: 1, createdAt: .now.addingTimeInterval(-172_800), summary: "Initial profile", source: "Document scan"),
+            ProfileVersion(
+                version: 2, createdAt: .now.addingTimeInterval(-86_400), summary: "Added technical skills",
+                source: "Document scan"),
+            ProfileVersion(
+                version: 1, createdAt: .now.addingTimeInterval(-172_800), summary: "Initial profile",
+                source: "Document scan"),
         ]
     }
 
@@ -111,7 +131,8 @@ final class ProfileViewModel {
 
     func removeSelectedDocument() {
         guard let selectedDocumentID,
-              let index = documents.firstIndex(where: { $0.id == selectedDocumentID }) else { return }
+            let index = documents.firstIndex(where: { $0.id == selectedDocumentID })
+        else { return }
         let removed = documents.remove(at: index)
         self.selectedDocumentID = documents.first?.id
         bannerMessage = "Removed \(removed.name)."
@@ -217,7 +238,11 @@ final class ProfileViewModel {
         }
         if !selected.isEmpty {
             let version = (history.map(\.version).max() ?? 0) + 1
-            history.insert(ProfileVersion(version: version, summary: "Applied \(selected.count) reviewed change\(selected.count == 1 ? "" : "s")", source: "Review"), at: 0)
+            history.insert(
+                ProfileVersion(
+                    version: version,
+                    summary: "Applied \(selected.count) reviewed change\(selected.count == 1 ? "" : "s")",
+                    source: "Review"), at: 0)
             bannerMessage = "Created profile version \(version)."
         }
         pendingPatches = []
@@ -288,16 +313,22 @@ final class JobSearchViewModel {
             SearchSource(name: "Example Careers", address: "https://careers.example.com"),
         ]
         runs = [
-            SearchRun(startedAt: .now.addingTimeInterval(-3_600), completedAt: .now.addingTimeInterval(-3_540), foundCount: 8, analyzedCount: 8, warningCount: 1, state: "Completed"),
-            SearchRun(startedAt: .now.addingTimeInterval(-86_400), completedAt: .now.addingTimeInterval(-86_320), foundCount: 12, analyzedCount: 10, warningCount: 2, state: "Partial"),
+            SearchRun(
+                startedAt: .now.addingTimeInterval(-3_600), completedAt: .now.addingTimeInterval(-3_540), foundCount: 8,
+                analyzedCount: 8, warningCount: 1, state: "Completed"),
+            SearchRun(
+                startedAt: .now.addingTimeInterval(-86_400), completedAt: .now.addingTimeInterval(-86_320),
+                foundCount: 12, analyzedCount: 10, warningCount: 2, state: "Partial"),
         ]
     }
 
     var filteredListings: [JobListing] {
         listings.filter { listing in
             let query = filters.query.trimmingCharacters(in: .whitespacesAndNewlines)
-            let matchesQuery = query.isEmpty || [listing.title, listing.company, listing.location]
-                .contains { $0.localizedCaseInsensitiveContains(query) }
+            let matchesQuery =
+                query.isEmpty
+                || [listing.title, listing.company, listing.location]
+                    .contains { $0.localizedCaseInsensitiveContains(query) }
             let matchesFit = listing.fitScore >= filters.minimumFit
             let matchesStatus = filters.status == nil || listing.status == filters.status
             let matchesFavorite = !filters.favoritesOnly || listing.isFavorite
@@ -395,15 +426,20 @@ final class JobSearchViewModel {
             isFavorite: true,
             summary: "Own core macOS experiences for a collaborative productivity product.",
             dimensions: [
-                FitDimension(name: "Role & tasks", score: 94, weight: 20, explanation: "Direct match for native product ownership."),
-                FitDimension(name: "Required skills", score: 91, weight: 20, explanation: "SwiftUI and AppKit are central."),
-                FitDimension(name: "Experience", score: 87, weight: 15, explanation: "Seniority aligns with recent roles."),
+                FitDimension(
+                    name: "Role & tasks", score: 94, weight: 20,
+                    explanation: "Direct match for native product ownership."),
+                FitDimension(
+                    name: "Required skills", score: 91, weight: 20, explanation: "SwiftUI and AppKit are central."),
+                FitDimension(
+                    name: "Experience", score: 87, weight: 15, explanation: "Seniority aligns with recent roles."),
                 FitDimension(name: "Location", score: 82, weight: 7, explanation: "Hybrid Berlin arrangement."),
             ],
             requirements: [
                 ApplicationRequirement(title: "CV", detail: "English PDF", isSatisfied: true),
                 ApplicationRequirement(title: "Cover letter", detail: "One page", isSatisfied: false),
-                ApplicationRequirement(title: "Portfolio", detail: "Links accepted", isRequired: false, isSatisfied: true),
+                ApplicationRequirement(
+                    title: "Portfolio", detail: "Links accepted", isRequired: false, isSatisfied: true),
             ]
         ),
         JobListing(
@@ -415,8 +451,10 @@ final class JobSearchViewModel {
             fitScore: 76,
             summary: "Build customer-facing tools across product and engineering.",
             dimensions: [
-                FitDimension(name: "Role & tasks", score: 88, weight: 20, explanation: "Good product engineering overlap."),
-                FitDimension(name: "Required skills", score: 70, weight: 20, explanation: "Web experience is preferred."),
+                FitDimension(
+                    name: "Role & tasks", score: 88, weight: 20, explanation: "Good product engineering overlap."),
+                FitDimension(
+                    name: "Required skills", score: 70, weight: 20, explanation: "Web experience is preferred."),
                 FitDimension(name: "Location", score: 100, weight: 7, explanation: "Fully remote in Germany."),
             ],
             requirements: [ApplicationRequirement(title: "CV", detail: "PDF", isSatisfied: true)]
@@ -432,7 +470,9 @@ final class JobSearchViewModel {
             summary: "Lead a desktop platform team in Munich.",
             dimensions: [
                 FitDimension(name: "Role & tasks", score: 72, weight: 20, explanation: "Management scope is adjacent."),
-                FitDimension(name: "Location", score: 10, weight: 7, explanation: "On-site Munich conflicts with confirmed preference.", isDealBreaker: true),
+                FitDimension(
+                    name: "Location", score: 10, weight: 7,
+                    explanation: "On-site Munich conflicts with confirmed preference.", isDealBreaker: true),
             ],
             requirements: [ApplicationRequirement(title: "CV", detail: "PDF", isSatisfied: true)]
         ),
@@ -464,7 +504,9 @@ final class ApplicationPreparationViewModel {
     }
 
     func generateLetter() async {
-        guard let job, var draft, let index = draft.drafts.firstIndex(where: { $0.title == "Cover letter" }) else { return }
+        guard let job, var draft, let index = draft.drafts.firstIndex(where: { $0.title == "Cover letter" }) else {
+            return
+        }
         operation = .loading(stage: "Generating cover letter", progress: 0.5)
         do {
             draft.drafts[index].body = try await service.generateLetter(for: job)
@@ -506,8 +548,9 @@ final class ApplicationPreparationViewModel {
 
     func moveDocument(_ id: UUID, before targetID: UUID) {
         guard var draft,
-              id != targetID,
-              let source = draft.documents.firstIndex(where: { $0.id == id }) else { return }
+            id != targetID,
+            let source = draft.documents.firstIndex(where: { $0.id == id })
+        else { return }
         let item = draft.documents.remove(at: source)
         guard let target = draft.documents.firstIndex(where: { $0.id == targetID }) else { return }
         draft.documents.insert(item, at: target)
@@ -537,6 +580,7 @@ final class SettingsViewModel {
     var keepSearchHistory = true
     var schedulingEnabled = false
     var schedulingState: SchedulingRegistrationState = .checking
+    var scheduleQuery = "macOS Engineer"
     var scheduleTime = Date.now
     var scheduleWeekdays: Set<Int> = [2, 4]
     var bannerMessage: String?
@@ -620,7 +664,12 @@ final class SettingsViewModel {
     func setSchedulingEnabled(_ enabled: Bool) async {
         schedulingState = .registering
         do {
-            schedulingState = try service.setSchedulingEnabled(enabled)
+            schedulingState = try await service.setSchedulingEnabled(
+                enabled,
+                query: scheduleQuery,
+                time: scheduleTime,
+                weekdays: scheduleWeekdays
+            )
             schedulingEnabled = schedulingState == .enabled
             switch schedulingState {
             case .enabled:
@@ -660,8 +709,9 @@ final class SettingsViewModel {
 
     private func settingsMessage(for error: any Error) -> String {
         if let localized = error as? any LocalizedError,
-           let description = localized.errorDescription,
-           !description.isEmpty {
+            let description = localized.errorDescription,
+            !description.isEmpty
+        {
             return description
         }
         return "The settings operation failed: \(error.localizedDescription)"

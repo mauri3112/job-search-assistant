@@ -121,10 +121,12 @@ public actor OpenAIResponsesClient: LLMProvider {
             ResponseRequestBody.Tool(
                 type: "web_search",
                 searchContextSize: $0.searchContextSize,
-                filters: ($0.allowedDomains.isEmpty && $0.blockedDomains.isEmpty) ? nil : .init(
-                    allowedDomains: Array($0.allowedDomains.prefix(100)),
-                    blockedDomains: Array($0.blockedDomains.prefix(100))
-                ),
+                filters: ($0.allowedDomains.isEmpty && $0.blockedDomains.isEmpty)
+                    ? nil
+                    : .init(
+                        allowedDomains: Array($0.allowedDomains.prefix(100)),
+                        blockedDomains: Array($0.blockedDomains.prefix(100))
+                    ),
                 userLocation: $0.location.map {
                     .init(type: "approximate", country: $0.country, city: $0.city, region: $0.region)
                 }
@@ -169,7 +171,8 @@ public actor OpenAIResponsesClient: LLMProvider {
                 }
                 for annotation in content.annotations ?? [] {
                     if annotation.type == "url_citation", let value = annotation.url,
-                       let url = URL(string: value), ["http", "https"].contains(url.scheme?.lowercased()) {
+                        let url = URL(string: value), ["http", "https"].contains(url.scheme?.lowercased())
+                    {
                         sources.insert(WebSource(url: url, title: annotation.title))
                     }
                 }
@@ -180,7 +183,8 @@ public actor OpenAIResponsesClient: LLMProvider {
         let structuredData: Data?
         if expectedStructuredOutput {
             guard let candidate = text.data(using: .utf8),
-                  (try? JSONSerialization.jsonObject(with: candidate)) != nil else {
+                (try? JSONSerialization.jsonObject(with: candidate)) != nil
+            else {
                 throw LLMProviderError.malformedStructuredOutput
             }
             structuredData = candidate
@@ -188,15 +192,16 @@ public actor OpenAIResponsesClient: LLMProvider {
             structuredData = nil
         }
 
-        let usage = envelope.usage.map {
-            LLMUsage(
-                inputTokens: $0.inputTokens,
-                cachedInputTokens: $0.inputTokensDetails?.cachedTokens ?? 0,
-                outputTokens: $0.outputTokens,
-                reasoningTokens: $0.outputTokensDetails?.reasoningTokens ?? 0,
-                totalTokens: $0.totalTokens
-            )
-        } ?? LLMUsage()
+        let usage =
+            envelope.usage.map {
+                LLMUsage(
+                    inputTokens: $0.inputTokens,
+                    cachedInputTokens: $0.inputTokensDetails?.cachedTokens ?? 0,
+                    outputTokens: $0.outputTokens,
+                    reasoningTokens: $0.outputTokensDetails?.reasoningTokens ?? 0,
+                    totalTokens: $0.totalTokens
+                )
+            } ?? LLMUsage()
 
         return LLMResponse(
             responseID: envelope.id,
@@ -240,8 +245,14 @@ public actor OpenAIResponsesClient: LLMProvider {
 }
 
 private struct ResponseRequestBody: Encodable {
-    struct Input: Encodable { var role: String; var content: [Content] }
-    struct Content: Encodable { var type: String; var text: String }
+    struct Input: Encodable {
+        var role: String
+        var content: [Content]
+    }
+    struct Content: Encodable {
+        var type: String
+        var text: String
+    }
     struct Text: Encodable {
         struct Format: Encodable {
             var type: String
@@ -256,7 +267,10 @@ private struct ResponseRequestBody: Encodable {
         struct Filters: Encodable {
             var allowedDomains: [String]
             var blockedDomains: [String]
-            enum CodingKeys: String, CodingKey { case allowedDomains = "allowed_domains"; case blockedDomains = "blocked_domains" }
+            enum CodingKeys: String, CodingKey {
+                case allowedDomains = "allowed_domains"
+                case blockedDomains = "blocked_domains"
+            }
         }
         struct UserLocation: Encodable {
             var type: String
@@ -328,7 +342,10 @@ private struct ResponseEnvelope: Decodable {
             var annotations: [Annotation]?
         }
         struct Action: Decodable {
-            struct Source: Decodable { var url: String; var title: String? }
+            struct Source: Decodable {
+                var url: String
+                var title: String?
+            }
             var sources: [Source]?
         }
         var type: String
@@ -353,13 +370,18 @@ private struct ModelListEnvelope: Decodable {
     struct Model: Decodable {
         var id: String
         var ownedBy: String?
-        enum CodingKeys: String, CodingKey { case id; case ownedBy = "owned_by" }
+        enum CodingKeys: String, CodingKey {
+            case id
+            case ownedBy = "owned_by"
+        }
     }
     var data: [Model]
 }
 
 private struct APIErrorEnvelope: Decodable {
-    struct APIError: Decodable { var message: String; var code: String? }
+    struct APIError: Decodable {
+        var message: String
+        var code: String?
+    }
     var error: APIError
 }
-

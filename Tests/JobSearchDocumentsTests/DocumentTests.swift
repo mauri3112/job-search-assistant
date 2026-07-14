@@ -3,13 +3,17 @@ import CoreText
 import Foundation
 import PDFKit
 import XCTest
+
 @testable import JobSearchDocuments
 
 final class DocumentTests: XCTestCase {
     func testHTMLValidationAndTextExtractionPreserveProvenance() async throws {
         let url = temporaryURL(extension: "html")
         defer { try? FileManager.default.removeItem(at: url) }
-        try Data("<!doctype html><html><script>secret()</script><body><h1>Senior Engineer</h1><p>Build safe systems.</p></body></html>".utf8).write(to: url)
+        try Data(
+            "<!doctype html><html><script>secret()</script><body><h1>Senior Engineer</h1><p>Build safe systems.</p></body></html>"
+                .utf8
+        ).write(to: url)
 
         let validated = try await LocalDocumentLibrary().validate(url: url)
         XCTAssertEqual(validated.kind, .html)
@@ -36,7 +40,8 @@ final class DocumentTests: XCTestCase {
     func testPDFExtractionUsesEmbeddedTextWhenAvailable() async throws {
         let url = temporaryURL(extension: "pdf")
         defer { try? FileManager.default.removeItem(at: url) }
-        try makeTextPDF(at: url, text: "Swift platform engineer with extensive distributed systems experience and leadership.")
+        try makeTextPDF(
+            at: url, text: "Swift platform engineer with extensive distributed systems experience and leadership.")
 
         let extraction = try await LocalDocumentTextExtractor(minimumEmbeddedCharacters: 20)
             .extract(from: url, kind: .pdf)
@@ -67,7 +72,8 @@ final class DocumentTests: XCTestCase {
         let data = NSMutableData()
         var mediaBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let consumer = CGDataConsumer(data: data),
-              let context = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else {
+            let context = CGContext(consumer: consumer, mediaBox: &mediaBox, nil)
+        else {
             throw CocoaError(.fileWriteUnknown)
         }
         context.beginPDFPage(nil)

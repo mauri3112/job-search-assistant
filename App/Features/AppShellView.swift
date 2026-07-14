@@ -31,7 +31,10 @@ struct AppShellView: View {
                 .buttonStyle(.plain)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
-                .background(model.destination == .settings ? Color.accentColor.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 7))
+                .background(
+                    model.destination == .settings ? Color.accentColor.opacity(0.14) : .clear,
+                    in: RoundedRectangle(cornerRadius: 7)
+                )
                 .padding(8)
                 .keyboardShortcut(",", modifiers: .command)
                 .help("Open Settings")
@@ -69,4 +72,3 @@ struct AppShellView: View {
         }
     }
 }
-

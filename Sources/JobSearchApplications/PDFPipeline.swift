@@ -19,9 +19,11 @@ public actor OrderedPDFMerger {
     public func merge(_ orderedSources: [URL], to outputURL: URL) throws -> PDFMergeResult {
         guard !orderedSources.isEmpty else { throw ApplicationPackageError.noDocuments }
         let normalizedOutput = outputURL.standardizedFileURL.resolvingSymlinksInPath()
-        guard !orderedSources.contains(where: {
-            $0.standardizedFileURL.resolvingSymlinksInPath() == normalizedOutput
-        }) else { throw ApplicationPackageError.outputConflictsWithInput }
+        guard
+            !orderedSources.contains(where: {
+                $0.standardizedFileURL.resolvingSymlinksInPath() == normalizedOutput
+            })
+        else { throw ApplicationPackageError.outputConflictsWithInput }
         guard !FileManager.default.fileExists(atPath: outputURL.path) else {
             throw ApplicationPackageError.outputAlreadyExists
         }

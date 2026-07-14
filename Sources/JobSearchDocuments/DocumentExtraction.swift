@@ -52,7 +52,8 @@ public actor LocalDocumentTextExtractor: DocumentTextExtractor {
 
     private func extractHTML(_ url: URL) throws -> DocumentExtraction {
         let data = try Data(contentsOf: url, options: [.mappedIfSafe])
-        let html = String(data: data, encoding: .utf8)
+        let html =
+            String(data: data, encoding: .utf8)
             ?? String(data: data, encoding: .isoLatin1)
             ?? ""
         let document = try SwiftSoup.parse(html, url.deletingLastPathComponent().absoluteString)

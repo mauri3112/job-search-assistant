@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import JobSearchAssistant
 
 @MainActor
@@ -41,7 +42,7 @@ final class AppSmokeTests: XCTestCase {
                 evidence: "A lower-authority source",
                 isSelected: true,
                 conflictsWithConfirmedValue: true
-            ),
+            )
         ]
 
         model.selectAllSafePatches()
@@ -61,7 +62,7 @@ final class AppSmokeTests: XCTestCase {
                 proposedValue: "Berlin, Germany",
                 evidence: "Explicit user correction",
                 isSelected: true
-            ),
+            )
         ]
 
         model.applySelectedPatches()

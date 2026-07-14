@@ -155,4 +155,3 @@ public enum DiscoveryError: Error, Sendable, Equatable, LocalizedError {
         }
     }
 }
-

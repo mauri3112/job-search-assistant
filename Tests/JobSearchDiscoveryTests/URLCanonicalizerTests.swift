@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import JobSearchDiscovery
 
 final class URLCanonicalizerTests: XCTestCase {
@@ -17,4 +18,3 @@ final class URLCanonicalizerTests: XCTestCase {
         XCTAssertNoThrow(try PublicURLPolicy().validate(URL(string: "https://example.com/jobs")!))
     }
 }
-

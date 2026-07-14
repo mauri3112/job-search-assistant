@@ -33,7 +33,10 @@ public struct JobDeduplicator: Sendable {
     public func matches(_ lhs: JobIdentity, _ rhs: JobIdentity) -> Bool {
         if canonicalizer.canonicalize(lhs.canonicalURL) == canonicalizer.canonicalize(rhs.canonicalURL) { return true }
         if let leftID = normalized(lhs.externalJobID), let rightID = normalized(rhs.externalJobID), leftID == rightID,
-           normalized(lhs.sourceName) == normalized(rhs.sourceName) { return true }
+            normalized(lhs.sourceName) == normalized(rhs.sourceName)
+        {
+            return true
+        }
         return fingerprint(lhs) == fingerprint(rhs)
     }
 
@@ -51,4 +54,3 @@ public struct JobDeduplicator: Sendable {
         return normalized.isEmpty ? nil : normalized
     }
 }
-

@@ -163,20 +163,20 @@ public struct OpenAIJobAnalyzer: JobAnalyzer, Sendable {
         let prompt = try promptCatalog.load(.jobAnalysis)
         let cvJSON = String(data: try JSONEncoder().encode(cvOptions), encoding: .utf8) ?? "[]"
         let input = """
-        CONFIRMED PROFILE:
-        \(confirmedProfile)
+            CONFIRMED PROFILE:
+            \(confirmedProfile)
 
-        AVAILABLE CV VARIANTS:
-        \(cvJSON)
+            AVAILABLE CV VARIANTS:
+            \(cvJSON)
 
-        JOB:
-        URL: \(job.canonicalURL.absoluteString)
-        Title: \(job.title ?? "Unknown")
-        Company: \(job.company ?? "Unknown")
-        Location: \(job.location ?? "Unknown")
-        Description:
-        \(job.descriptionText)
-        """
+            JOB:
+            URL: \(job.canonicalURL.absoluteString)
+            Title: \(job.title ?? "Unknown")
+            Company: \(job.company ?? "Unknown")
+            Location: \(job.location ?? "Unknown")
+            Description:
+            \(job.descriptionText)
+            """
         let result: StructuredLLMResult<WireAnalysis> = try await structuredOutput.generate(
             WireAnalysis.self,
             request: LLMRequest(
@@ -246,7 +246,8 @@ private struct WireAnalysis: Codable, Sendable {
 
         var domainValue: FitDimensionAssessment? {
             guard let dimension = FitDimensionKind(rawValue: dimension),
-                  let status = FitDimensionStatus(rawValue: status) else { return nil }
+                let status = FitDimensionStatus(rawValue: status)
+            else { return nil }
             return FitDimensionAssessment(
                 dimension: dimension, status: status, score: status == .unknown ? nil : score,
                 positiveEvidence: positiveEvidence, missingEvidence: missingEvidence, uncertainties: uncertainties
@@ -291,12 +292,14 @@ private struct WireAnalysis: Codable, Sendable {
     var motivationLetterRequired: Bool?
 }
 
-private extension OpenAIJobAnalyzer {
-    static let nullableString: JSONValue = .object(["type": .array([.string("string"), .string("null")])])
-    static let nullableBool: JSONValue = .object(["type": .array([.string("boolean"), .string("null")])])
-    static let nullableNumber: JSONValue = .object(["type": .array([.string("number"), .string("null")])])
-    static let stringArray: JSONValue = .object(["type": .string("array"), "items": .object(["type": .string("string")])])
-    static let schema = JSONSchema(
+extension OpenAIJobAnalyzer {
+    fileprivate static let nullableString: JSONValue = .object(["type": .array([.string("string"), .string("null")])])
+    fileprivate static let nullableBool: JSONValue = .object(["type": .array([.string("boolean"), .string("null")])])
+    fileprivate static let nullableNumber: JSONValue = .object(["type": .array([.string("number"), .string("null")])])
+    fileprivate static let stringArray: JSONValue = .object([
+        "type": .string("array"), "items": .object(["type": .string("string")]),
+    ])
+    fileprivate static let schema = JSONSchema(
         name: "job_analysis",
         schema: .object([
             "type": .string("object"),
@@ -306,14 +309,22 @@ private extension OpenAIJobAnalyzer {
                     "items": .object([
                         "type": .string("object"),
                         "properties": .object([
-                            "dimension": .object(["type": .string("string"), "enum": .array(FitDimensionKind.allCases.map { .string($0.rawValue) })]),
-                            "status": .object(["type": .string("string"), "enum": .array(["match", "partial", "mismatch", "unknown"].map(JSONValue.string))]),
+                            "dimension": .object([
+                                "type": .string("string"),
+                                "enum": .array(FitDimensionKind.allCases.map { .string($0.rawValue) }),
+                            ]),
+                            "status": .object([
+                                "type": .string("string"),
+                                "enum": .array(["match", "partial", "mismatch", "unknown"].map(JSONValue.string)),
+                            ]),
                             "score": nullableNumber,
                             "positiveEvidence": stringArray,
                             "missingEvidence": stringArray,
                             "uncertainties": stringArray,
                         ]),
-                        "required": .array(["dimension", "status", "score", "positiveEvidence", "missingEvidence", "uncertainties"].map(JSONValue.string)),
+                        "required": .array(
+                            ["dimension", "status", "score", "positiveEvidence", "missingEvidence", "uncertainties"]
+                                .map(JSONValue.string)),
                         "additionalProperties": .bool(false),
                     ]),
                 ]),
@@ -330,13 +341,22 @@ private extension OpenAIJobAnalyzer {
                         "type": .string("object"),
                         "properties": .object([
                             "documentType": .object(["type": .string("string")]),
-                            "necessity": .object(["type": .string("string"), "enum": .array(["required", "optional", "unclear"].map(JSONValue.string))]),
+                            "necessity": .object([
+                                "type": .string("string"),
+                                "enum": .array(["required", "optional", "unclear"].map(JSONValue.string)),
+                            ]),
                             "language": nullableString, "fileFormat": nullableString, "filename": nullableString,
                             "order": .object(["type": .array([.string("integer"), .string("null")])]),
                             "mustBeSigned": nullableBool, "mustBeMerged": nullableBool, "evidence": nullableString,
-                            "confidence": .object(["type": .string("number"), "minimum": .number(0), "maximum": .number(1)]),
+                            "confidence": .object([
+                                "type": .string("number"), "minimum": .number(0), "maximum": .number(1),
+                            ]),
                         ]),
-                        "required": .array(["documentType", "necessity", "language", "fileFormat", "filename", "order", "mustBeSigned", "mustBeMerged", "evidence", "confidence"].map(JSONValue.string)),
+                        "required": .array(
+                            [
+                                "documentType", "necessity", "language", "fileFormat", "filename", "order",
+                                "mustBeSigned", "mustBeMerged", "evidence", "confidence",
+                            ].map(JSONValue.string)),
                         "additionalProperties": .bool(false),
                     ]),
                 ]),
@@ -346,13 +366,15 @@ private extension OpenAIJobAnalyzer {
                 "coverLetterRequired": nullableBool,
                 "motivationLetterRequired": nullableBool,
             ]),
-            "required": .array([
-                "fitDimensions", "fitExplanation", "dealBreakers", "requiredQualifications", "preferredQualifications",
-                "candidateStrengths", "missingQualifications", "uncertainties", "requirements", "applicationLanguage",
-                "recommendedCVID", "recommendedCVRationale", "coverLetterRequired", "motivationLetterRequired",
-            ].map(JSONValue.string)),
+            "required": .array(
+                [
+                    "fitDimensions", "fitExplanation", "dealBreakers", "requiredQualifications",
+                    "preferredQualifications",
+                    "candidateStrengths", "missingQualifications", "uncertainties", "requirements",
+                    "applicationLanguage",
+                    "recommendedCVID", "recommendedCVRationale", "coverLetterRequired", "motivationLetterRequired",
+                ].map(JSONValue.string)),
             "additionalProperties": .bool(false),
         ])
     )
 }
-

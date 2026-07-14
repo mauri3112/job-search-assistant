@@ -32,10 +32,11 @@ public struct DocumentPreviewLoader: Sendable {
             return .pdf(data: data)
         case .html:
             let raw = String(data: data, encoding: .utf8) ?? ""
-            return .html(SanitizedHTMLPreview(
-                html: try sanitizer.sanitize(raw, baseURL: url.deletingLastPathComponent()),
-                baseURL: url.deletingLastPathComponent()
-            ))
+            return .html(
+                SanitizedHTMLPreview(
+                    html: try sanitizer.sanitize(raw, baseURL: url.deletingLastPathComponent()),
+                    baseURL: url.deletingLastPathComponent()
+                ))
         case .jpeg, .png, .heic:
             return .image(data: data, kind: kind)
         }

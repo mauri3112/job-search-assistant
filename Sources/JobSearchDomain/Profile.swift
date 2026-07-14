@@ -217,10 +217,11 @@ public struct ProfilePatchProposal: Codable, Hashable, Sendable, Identifiable {
 
     /// Conflicts with confirmed fields are intentionally omitted.
     public func defaultSelectedOperationIDs(for profile: ProfileVersion) -> Set<PatchOperationID> {
-        Set(operations.compactMap { operation in
-            guard !ProfilePatchEngine.isConfirmedConflict(operation, in: profile.snapshot) else { return nil }
-            return operation.id
-        })
+        Set(
+            operations.compactMap { operation in
+                guard !ProfilePatchEngine.isConfirmedConflict(operation, in: profile.snapshot) else { return nil }
+                return operation.id
+            })
     }
 }
 
@@ -254,7 +255,8 @@ public enum ProfilePatchEngine {
         var snapshot = current.snapshot
         for operation in proposal.operations where selectedOperationIDs.contains(operation.id) {
             if isConfirmedConflict(operation, in: snapshot),
-               !confirmedConflictOperationIDs.contains(operation.id) {
+                !confirmedConflictOperationIDs.contains(operation.id)
+            {
                 throw DomainError.confirmedValueConflict(field: operation.fieldKey)
             }
             switch operation.kind {

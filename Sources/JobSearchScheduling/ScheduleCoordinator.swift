@@ -63,9 +63,11 @@ public actor SearchScheduleCoordinator: Scheduler {
         for due in dueSearches {
             let leaseName = "scheduled-search:\(due.scheduleID.description)"
             do {
-                guard try await leases.acquire(
-                    name: leaseName, owner: owner, duration: leaseDuration, now: date
-                ) != nil else {
+                guard
+                    try await leases.acquire(
+                        name: leaseName, owner: owner, duration: leaseDuration, now: date
+                    ) != nil
+                else {
                     results.append(.init(dueSearch: due, outcome: .skippedLeaseHeld))
                     continue
                 }

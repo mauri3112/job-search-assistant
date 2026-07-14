@@ -16,7 +16,8 @@ struct JobSearchView: View {
             }
             if !model.warnings.isEmpty {
                 InlineBanner(
-                    message: "\(model.warnings.count) source warning\(model.warnings.count == 1 ? "" : "s"). Open run history for details.",
+                    message:
+                        "\(model.warnings.count) source warning\(model.warnings.count == 1 ? "" : "s"). Open run history for details.",
                     systemImage: "exclamationmark.triangle.fill",
                     tint: .orange
                 )
@@ -254,9 +255,11 @@ private struct JobDetailView: View {
                                 .font(.title2.weight(.semibold))
                             Text("\(listing.company) · \(listing.location)")
                                 .foregroundStyle(.secondary)
-                            Text("\(listing.source) · \(listing.publishedAt.formatted(.relative(presentation: .named)))")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
+                            Text(
+                                "\(listing.source) · \(listing.publishedAt.formatted(.relative(presentation: .named)))"
+                            )
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
                         }
                         Spacer()
                         ScoreBadge(score: listing.fitScore)
@@ -319,7 +322,9 @@ private struct JobDetailView: View {
             Divider()
             HStack {
                 Button(action: onFavorite) {
-                    Label(listing.isFavorite ? "Favorited" : "Favorite", systemImage: listing.isFavorite ? "star.fill" : "star")
+                    Label(
+                        listing.isFavorite ? "Favorited" : "Favorite",
+                        systemImage: listing.isFavorite ? "star.fill" : "star")
                 }
                 .help("Toggle favorite")
                 Menu {
@@ -389,8 +394,13 @@ private struct SearchSettingsView: View {
             Form {
                 Section("Search plan") {
                     TextField("Role or search phrase", text: $model.filters.query)
-                    LabeledContent("Generated plan", value: model.filters.query.isEmpty ? "Use profile preferences and enabled sources" : "Search for “\(model.filters.query)” across enabled sources")
-                        .foregroundStyle(.secondary)
+                    LabeledContent(
+                        "Generated plan",
+                        value: model.filters.query.isEmpty
+                            ? "Use profile preferences and enabled sources"
+                            : "Search for “\(model.filters.query)” across enabled sources"
+                    )
+                    .foregroundStyle(.secondary)
                 }
                 Section("Sources") {
                     ForEach($model.sources) { $source in
@@ -418,12 +428,16 @@ private struct SearchSettingsView: View {
                         TextField("https://careers.example.com", text: $newSourceAddress)
                         Button("Add") {
                             guard !newSourceName.trimmingCharacters(in: .whitespaces).isEmpty,
-                                  newSourceAddress.lowercased().hasPrefix("https://") else { return }
+                                newSourceAddress.lowercased().hasPrefix("https://")
+                            else { return }
                             model.sources.append(SearchSource(name: newSourceName, address: newSourceAddress))
                             newSourceName = ""
                             newSourceAddress = "https://"
                         }
-                        .disabled(newSourceName.trimmingCharacters(in: .whitespaces).isEmpty || !newSourceAddress.lowercased().hasPrefix("https://"))
+                        .disabled(
+                            newSourceName.trimmingCharacters(in: .whitespaces).isEmpty
+                                || !newSourceAddress.lowercased().hasPrefix("https://")
+                        )
                         .accessibilityIdentifier("search.source.add")
                     }
                 }
@@ -440,7 +454,9 @@ private struct SearchRunHistoryView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PaneHeader(title: "Search run history", subtitle: "Partial results remain available after warnings or cancellation") {
+            PaneHeader(
+                title: "Search run history", subtitle: "Partial results remain available after warnings or cancellation"
+            ) {
                 Button("Done") { dismiss() }
                     .keyboardShortcut(.defaultAction)
             }

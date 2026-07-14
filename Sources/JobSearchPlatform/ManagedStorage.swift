@@ -23,9 +23,10 @@ public struct ManagedContainerSelector: Sendable {
 
     public func select(fileManager: FileManager = .default) throws -> StorageContainer {
         if let appGroupIdentifier,
-           let groupURL = fileManager.containerURL(
-               forSecurityApplicationGroupIdentifier: appGroupIdentifier
-           ) {
+            let groupURL = fileManager.containerURL(
+                forSecurityApplicationGroupIdentifier: appGroupIdentifier
+            )
+        {
             try fileManager.createDirectory(at: groupURL, withIntermediateDirectories: true)
             return StorageContainer(rootURL: groupURL, kind: .appGroup)
         }
@@ -128,7 +129,7 @@ public actor AtomicFileRepository: FileRepository {
             }
             do {
                 try fileManager.moveItem(at: staging, to: destination)
-            } catch where fileManager.fileExists(atPath: destination.path) {
+            } catch  where fileManager.fileExists(atPath: destination.path) {
                 try? fileManager.removeItem(at: staging)
             }
         } catch {

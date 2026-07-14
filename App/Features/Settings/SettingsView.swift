@@ -52,8 +52,8 @@ struct SettingsView: View {
                         Button("Save") {
                             Task { await model.saveAPIKey() }
                         }
-                            .disabled(model.apiKeyDraft.isEmpty)
-                            .accessibilityIdentifier("settings.apiKey.save")
+                        .disabled(model.apiKeyDraft.isEmpty)
+                        .accessibilityIdentifier("settings.apiKey.save")
                     }
                     Text("Keys are stored in macOS Keychain and never written to preferences, SQLite, or logs.")
                         .font(.caption)
@@ -119,7 +119,10 @@ struct SettingsView: View {
             Label("Connection not tested", systemImage: "circle.dashed")
                 .foregroundStyle(.secondary)
         case .testing:
-            HStack { ProgressView().controlSize(.small); Text("Testing authentication and structured output…") }
+            HStack {
+                ProgressView().controlSize(.small)
+                Text("Testing authentication and structured output…")
+            }
         case .connected:
             if let summary = model.connectionSummary {
                 Label(
@@ -148,9 +151,11 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings.output.choose")
                     }
                 }
-                Text("Original documents are copied into managed local storage. Package creation uses temporary folders and never overwrites existing output.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(
+                    "Original documents are copied into managed local storage. Package creation uses temporary folders and never overwrites existing output."
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
         }
     }
@@ -173,6 +178,10 @@ struct SettingsView: View {
     private var schedulingSection: some View {
         SettingsCard(title: "Scheduling", systemImage: "calendar.badge.clock") {
             VStack(alignment: .leading, spacing: 12) {
+                TextField("Job search query", text: $model.scheduleQuery)
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(model.schedulingState.isBusy)
+                    .accessibilityIdentifier("settings.schedule.query")
                 Toggle("Run scheduled discovery and analysis", isOn: schedulingBinding)
                     .disabled(model.schedulingState.isBusy || !canConfigureScheduling)
                     .accessibilityIdentifier("settings.schedule.enabled")
@@ -197,14 +206,24 @@ struct SettingsView: View {
                         .accessibilityValue(model.scheduleWeekdays.contains(weekday) ? "Selected" : "Not selected")
                     }
                 }
+                if model.schedulingEnabled {
+                    Button("Save schedule changes") {
+                        Task { await model.setSchedulingEnabled(true) }
+                    }
+                    .disabled(model.scheduleQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityIdentifier("settings.schedule.save")
+                }
                 InlineBanner(
-                    message: "Background scheduling uses the signed login helper and remains best-effort when macOS is asleep or conserving energy.",
+                    message:
+                        "Background scheduling uses the signed login helper and remains best-effort when macOS is asleep or conserving energy.",
                     systemImage: "info.circle.fill",
                     tint: .blue
                 )
-                Text("Scheduled work is limited to public job discovery and fit analysis. It never generates letters, prepares folders, or submits applications.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(
+                    "Scheduled work is limited to public job discovery and fit analysis. It never generates letters, prepares folders, or submits applications."
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
         }
     }
@@ -225,10 +244,16 @@ struct SettingsView: View {
     private var schedulingStatusLabel: some View {
         switch model.schedulingState {
         case .checking:
-            HStack { ProgressView().controlSize(.small); Text("Checking embedded scheduler helper…") }
-                .foregroundStyle(.secondary)
+            HStack {
+                ProgressView().controlSize(.small)
+                Text("Checking embedded scheduler helper…")
+            }
+            .foregroundStyle(.secondary)
         case .registering:
-            HStack { ProgressView().controlSize(.small); Text("Updating Login Items…") }
+            HStack {
+                ProgressView().controlSize(.small)
+                Text("Updating Login Items…")
+            }
         case .enabled:
             Label("Scheduler login item enabled", systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
@@ -237,8 +262,11 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
         case .requiresApproval:
             VStack(alignment: .leading, spacing: 6) {
-                Label("Approval required in System Settings → General → Login Items", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                Label(
+                    "Approval required in System Settings → General → Login Items",
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .foregroundStyle(.orange)
                 Button("Refresh approval status") { model.refreshSchedulingStatus() }
                     .controlSize(.small)
             }
@@ -260,9 +288,11 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Toggle("Keep local search history", isOn: $model.keepSearchHistory)
                 Toggle("Include redacted diagnostics in exports", isOn: $model.allowDiagnostics)
-                Text("Profiles, chat history, documents, and application drafts stay on this Mac. OpenAI requests use store: false. Managed data relies on the macOS sandbox and FileVault rather than app-level encryption.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(
+                    "Profiles, chat history, documents, and application drafts stay on this Mac. OpenAI requests use store: false. Managed data relies on the macOS sandbox and FileVault rather than app-level encryption."
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
                 HStack {
                     Button("Export local data…") { model.exportLocalData() }
                         .accessibilityIdentifier("settings.privacy.export")

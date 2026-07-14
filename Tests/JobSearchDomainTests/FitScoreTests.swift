@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import JobSearchDomain
 
 final class FitScoreTests: XCTestCase {
@@ -27,7 +28,7 @@ final class FitScoreTests: XCTestCase {
 
     func testNoKnownDimensionsProducesNoOverallScore() {
         let score = FitScoreCalculator.calculate(dimensions: [
-            FitDimension(kind: .education, score: nil, status: .unknown, rationale: "unknown"),
+            FitDimension(kind: .education, score: nil, status: .unknown, rationale: "unknown")
         ])
         XCTAssertNil(score.overall)
     }

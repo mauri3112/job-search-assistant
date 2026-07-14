@@ -2,6 +2,7 @@ import AppKit
 import Foundation
 import PDFKit
 import XCTest
+
 @testable import JobSearchApplications
 
 final class ApplicationTests: XCTestCase {
@@ -56,8 +57,10 @@ final class ApplicationTests: XCTestCase {
             role: "Role",
             outputParent: URL(fileURLWithPath: "/tmp"),
             documents: [
-                ApplicationDocument(role: .curriculumVitae, sourceURL: URL(fileURLWithPath: "/tmp/a.pdf"), outputFilename: "CV.pdf"),
-                ApplicationDocument(role: .certificate, sourceURL: URL(fileURLWithPath: "/tmp/b.pdf"), outputFilename: "cv.PDF"),
+                ApplicationDocument(
+                    role: .curriculumVitae, sourceURL: URL(fileURLWithPath: "/tmp/a.pdf"), outputFilename: "CV.pdf"),
+                ApplicationDocument(
+                    role: .certificate, sourceURL: URL(fileURLWithPath: "/tmp/b.pdf"), outputFilename: "cv.PDF"),
             ],
             outputMode: .merged
         )

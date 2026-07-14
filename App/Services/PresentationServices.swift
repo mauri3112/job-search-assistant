@@ -22,7 +22,12 @@ protocol SettingsPresentationService: Sendable {
     func listModels() async throws -> [String]
     func testConnection(model: String) async throws -> ConnectionProbeSummary
     func schedulingStatus() -> SchedulingRegistrationState
-    func setSchedulingEnabled(_ enabled: Bool) throws -> SchedulingRegistrationState
+    func setSchedulingEnabled(
+        _ enabled: Bool,
+        query: String,
+        time: Date,
+        weekdays: Set<Int>
+    ) async throws -> SchedulingRegistrationState
 }
 
 struct PresentationServices {
@@ -117,7 +122,8 @@ struct MockJobSearchPresentationService: JobSearchPresentationService {
 
 struct MockApplicationPresentationService: ApplicationPresentationService {
     func makeDraft(for job: JobListing, documents: [ProfileDocument]) async -> PreparationDraft {
-        let items = documents
+        let items =
+            documents
             .filter { $0.kind != .photo }
             .map {
                 ApplicationDocumentItem(
@@ -141,14 +147,14 @@ struct MockApplicationPresentationService: ApplicationPresentationService {
     func generateLetter(for job: JobListing) async throws -> String {
         try await Task.sleep(for: .milliseconds(220))
         return """
-        Dear Hiring Team,
+            Dear Hiring Team,
 
-        I am excited to apply for the \(job.title) role at \(job.company). My experience building thoughtful native products and collaborating across disciplines aligns strongly with the role.
+            I am excited to apply for the \(job.title) role at \(job.company). My experience building thoughtful native products and collaborating across disciplines aligns strongly with the role.
 
-        I would welcome the opportunity to discuss how I can contribute to your team.
+            I would welcome the opportunity to discuss how I can contribute to your team.
 
-        Kind regards
-        """
+            Kind regards
+            """
     }
 
     func build(_ draft: PreparationDraft) -> AsyncThrowingStream<ApplicationBuildEvent, any Error> {
@@ -200,7 +206,12 @@ final class MockSettingsPresentationService: SettingsPresentationService {
         isScheduled ? .enabled : .notRegistered
     }
 
-    func setSchedulingEnabled(_ enabled: Bool) throws -> SchedulingRegistrationState {
+    func setSchedulingEnabled(
+        _ enabled: Bool,
+        query: String,
+        time: Date,
+        weekdays: Set<Int>
+    ) async throws -> SchedulingRegistrationState {
         isScheduled = enabled
         return schedulingStatus()
     }
@@ -229,8 +240,10 @@ extension JobListing {
             fitScore: 91,
             summary: "Build a privacy-minded native desktop product with a small, experienced team.",
             dimensions: [
-                FitDimension(name: "Role & tasks", score: 95, weight: 20, explanation: "Strong native product overlap."),
-                FitDimension(name: "Required skills", score: 92, weight: 20, explanation: "Swift and macOS experience match."),
+                FitDimension(
+                    name: "Role & tasks", score: 95, weight: 20, explanation: "Strong native product overlap."),
+                FitDimension(
+                    name: "Required skills", score: 92, weight: 20, explanation: "Swift and macOS experience match."),
                 FitDimension(name: "Location", score: 85, weight: 7, explanation: "Berlin hybrid is compatible."),
             ],
             requirements: [

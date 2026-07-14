@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import JobSearchAI
 
 final class StructuredOutputServiceTests: XCTestCase {
@@ -48,4 +49,3 @@ private actor RepairingProvider: LLMProvider {
 
     func callCount() -> Int { calls }
 }
-

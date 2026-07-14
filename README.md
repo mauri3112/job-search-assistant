@@ -6,7 +6,7 @@ The application never submits job applications, fills forms, bypasses access res
 
 ## Current development status
 
-The repository is under active implementation. The reusable Swift package can be built with the Swift toolchain; the native application and scheduler require full Xcode.
+The repository contains the native application, login-item helper, reusable package modules, migrations, protected prompts, tests, CI, and release tooling. Command Line Tools can build and validate the reusable package; full Xcode is required to execute XCTest/UI schemes, archive the application, and produce the DMG.
 
 ## Requirements
 
@@ -24,10 +24,24 @@ The repository is under active implementation. The reusable Swift package can be
 ./Scripts/lint.sh
 ```
 
+Without full Xcode, `Scripts/test.sh` still builds the package, runs the persistence/security validation executable, and strictly type-checks both native targets against the macOS SDK. It reports the XCTest/UI skip explicitly.
+
 The API key is entered in the app and stored only in macOS Keychain. Do not place it in environment files for ordinary app use.
 
 ## Privacy
 
 Imported files are copied into managed local storage and originals are never modified. SQLite and managed documents remain on the Mac. Selected extracted content is sent to OpenAI only after the user starts an AI operation. API requests set `store: false`.
 
-See [Docs/PRIVACY.md](Docs/PRIVACY.md), [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md), [Docs/RELEASE.md](Docs/RELEASE.md), [Docs/TROUBLESHOOTING.md](Docs/TROUBLESHOOTING.md), and [Docs/KNOWN_LIMITATIONS.md](Docs/KNOWN_LIMITATIONS.md).
+See [Docs/PRIVACY.md](Docs/PRIVACY.md), [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md), [Docs/OPENAI_SETUP.md](Docs/OPENAI_SETUP.md), [Docs/SCHEDULING.md](Docs/SCHEDULING.md), [Docs/RELEASE.md](Docs/RELEASE.md), [Docs/TROUBLESHOOTING.md](Docs/TROUBLESHOOTING.md), and [Docs/KNOWN_LIMITATIONS.md](Docs/KNOWN_LIMITATIONS.md).
+
+## Release
+
+```sh
+# Unsigned local artifact after installing full Xcode
+UNSIGNED_BUILD=1 ./Scripts/release.sh
+
+# Signed and notarized Developer ID artifact
+NOTARYTOOL_PROFILE=job-search-assistant ./Scripts/release.sh
+```
+
+The second path additionally requires an Apple Developer team, registered identifiers/entitlements, a Developer ID Application certificate, and a `notarytool` Keychain profile.

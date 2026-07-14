@@ -72,7 +72,8 @@ struct ApplicationPreparationView: View {
                     HStack(alignment: .top) {
                         Button {
                             guard var updated = model.draft,
-                                  let index = updated.requirements.firstIndex(where: { $0.id == requirement.id }) else { return }
+                                let index = updated.requirements.firstIndex(where: { $0.id == requirement.id })
+                            else { return }
                             updated.requirements[index].isSatisfied.toggle()
                             model.draft = updated
                         } label: {
@@ -80,7 +81,8 @@ struct ApplicationPreparationView: View {
                                 .foregroundStyle(requirement.isSatisfied ? .green : .secondary)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Mark \(requirement.title) \(requirement.isSatisfied ? "not satisfied" : "satisfied")")
+                        .accessibilityLabel(
+                            "Mark \(requirement.title) \(requirement.isSatisfied ? "not satisfied" : "satisfied")")
                         VStack(alignment: .leading, spacing: 2) {
                             HStack {
                                 Text(requirement.title)
@@ -115,13 +117,15 @@ struct ApplicationPreparationView: View {
                         canMoveDown: index < draft.documents.count - 1,
                         onToggle: {
                             guard var updated = model.draft,
-                                  let itemIndex = updated.documents.firstIndex(where: { $0.id == item.id }) else { return }
+                                let itemIndex = updated.documents.firstIndex(where: { $0.id == item.id })
+                            else { return }
                             updated.documents[itemIndex].isIncluded.toggle()
                             model.draft = updated
                         },
                         onFilename: { filename in
                             guard var updated = model.draft,
-                                  let itemIndex = updated.documents.firstIndex(where: { $0.id == item.id }) else { return }
+                                let itemIndex = updated.documents.firstIndex(where: { $0.id == item.id })
+                            else { return }
                             updated.documents[itemIndex].filename = filename
                             model.draft = updated
                         },
@@ -135,7 +139,8 @@ struct ApplicationPreparationView: View {
                     }
                     .dropDestination(for: String.self) { identifiers, _ in
                         guard let identifier = identifiers.first,
-                              let sourceID = UUID(uuidString: identifier) else { return false }
+                            let sourceID = UUID(uuidString: identifier)
+                        else { return false }
                         model.moveDocument(sourceID, before: item.id)
                         return true
                     }
@@ -314,7 +319,8 @@ struct ApplicationPreparationView: View {
             get: { model.draft?.drafts.first(where: { $0.id == id })?.body ?? "" },
             set: { value in
                 guard var updated = model.draft,
-                      let index = updated.drafts.firstIndex(where: { $0.id == id }) else { return }
+                    let index = updated.drafts.firstIndex(where: { $0.id == id })
+                else { return }
                 updated.drafts[index].body = value
                 model.draft = updated
             }

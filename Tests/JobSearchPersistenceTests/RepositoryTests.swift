@@ -1,6 +1,7 @@
 import Foundation
-import XCTest
 import JobSearchDomain
+import XCTest
+
 @testable import JobSearchPersistence
 
 final class RepositoryTests: XCTestCase {
@@ -16,9 +17,10 @@ final class RepositoryTests: XCTestCase {
         let (database, directory) = try makeDatabase()
         defer { try? FileManager.default.removeItem(at: directory) }
         let repository = ProfileRepository(database: database)
-        let original = ProfileVersion(snapshot: ProfileSnapshot(fields: [
-            "headline": ProfileFieldValue(value: .string("Designer"), authority: .extractedFact),
-        ]))
+        let original = ProfileVersion(
+            snapshot: ProfileSnapshot(fields: [
+                "headline": ProfileFieldValue(value: .string("Designer"), authority: .extractedFact)
+            ]))
         try await repository.saveVersion(original)
         let operation = ProfilePatchOperation(
             fieldKey: "headline", proposedValue: .string("Product Designer"), authority: .userCorrection
@@ -113,14 +115,16 @@ final class RepositoryTests: XCTestCase {
         let (database, directory) = try makeDatabase()
         defer { try? FileManager.default.removeItem(at: directory) }
         let repository = UsageRepository(database: database)
-        try await repository.record(UsageEvent(
-            operation: "analysis", model: "test",
-            usage: TokenUsage(inputTokens: 10, cachedInputTokens: 4, outputTokens: 5, reasoningTokens: 2)
-        ))
-        try await repository.record(UsageEvent(
-            operation: "search", model: "test",
-            usage: TokenUsage(inputTokens: 20, cachedInputTokens: 3, outputTokens: 7, reasoningTokens: 1)
-        ))
+        try await repository.record(
+            UsageEvent(
+                operation: "analysis", model: "test",
+                usage: TokenUsage(inputTokens: 10, cachedInputTokens: 4, outputTokens: 5, reasoningTokens: 2)
+            ))
+        try await repository.record(
+            UsageEvent(
+                operation: "search", model: "test",
+                usage: TokenUsage(inputTokens: 20, cachedInputTokens: 3, outputTokens: 7, reasoningTokens: 1)
+            ))
 
         let total = try await repository.totalUsage()
         XCTAssertEqual(total.inputTokens, 30)

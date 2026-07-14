@@ -10,23 +10,33 @@
 		09BA11172CADC89F107CBB10 /* JobSearchPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = FD90360D28604219AF963056 /* JobSearchPlatform */; };
 		122A456C25DD23BA8B57CD07 /* JobSearchApplications in Frameworks */ = {isa = PBXBuildFile; productRef = DF07CD3D0DB90D0DCFD716D7 /* JobSearchApplications */; };
 		137F50B170C7C5D3FC7BA85E /* JobSearchPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = C8754D7F6412FB868D87ED22 /* JobSearchPersistence */; };
+		2145EDBAC30F681CDBA7BA49 /* SystemSettingsPresentationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9503A6C12DCC4668DD3390 /* SystemSettingsPresentationService.swift */; };
 		2D151B11B006051DE92A8438 /* JobSearchScheduling in Frameworks */ = {isa = PBXBuildFile; productRef = 7F76EF17B329F55729C7F448 /* JobSearchScheduling */; };
+		2D644035686D182E53908AB5 /* ApplicationPreparationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB2CBBAEA6DC81DEE20E3EC /* ApplicationPreparationView.swift */; };
 		30E3A96479F4C4A6E7971CDB /* AppSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89655F61C4BC675C7B822A8 /* AppSmokeTests.swift */; };
 		371D4F2531A8792E12E4DA12 /* JobSearchDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A6782B4F366D4EB0FC3198E0 /* JobSearchDomain */; };
+		393CAFC5485307D719C88BE0 /* SchedulerRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3125B11DAC612529D6163DB /* SchedulerRuntime.swift */; };
+		3FC093B9EA01C7C96E4080A4 /* JobSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB3A64092DFB96A6B1A3972 /* JobSearchView.swift */; };
 		47519F7425803CA044967D50 /* JobSearchPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = C12E180AD585F52C7C747014 /* JobSearchPersistence */; };
 		59D36D713B56C75AB2319D2E /* JobSearchDomain in Frameworks */ = {isa = PBXBuildFile; productRef = C0D70C9EA2988C9F0B03B0DE /* JobSearchDomain */; };
 		6295BA801AC3AB1FF30B1817 /* AppLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */; };
 		632DA5CCC9A842C359BD9E13 /* AppShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C986F6C928CDA80371BC0F /* AppShellView.swift */; };
 		72FCD8D6263304AEAB710902 /* JobSearchAI in Frameworks */ = {isa = PBXBuildFile; productRef = BCB9981061F608D6B7CACB49 /* JobSearchAI */; };
 		75C627B47304C8AD74B3F344 /* JobSearchAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */; };
+		7928CBFD9B424AC6AC782652 /* PresentationServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1EC43A55D64BDB2EF7327F /* PresentationServices.swift */; };
 		8A0E01A33E12623A607F6F37 /* JobSearchPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = B1817CC06B41C8F53D698B41 /* JobSearchPlatform */; };
 		8A50DCEEDA2D7D10B108BEAF /* JobSearchAssistantScheduler.app in Resources */ = {isa = PBXBuildFile; fileRef = 8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		921B2ADAEC845A8B2C4ADC18 /* AppViewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCEDE1F4D66BD45E98F2074 /* AppViewModels.swift */; };
+		9D2B9628F705C65D83B42EC1 /* PresentationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19C9B7E8DAEF9F94FEC0C7F /* PresentationModels.swift */; };
 		A0BD1B0F83D26AFAEEB6506F /* JobSearchAssistantSchedulerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */; };
 		A9C901098E07E2B953F9D1C5 /* Branding.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299B6677B6276460A0696986 /* Branding.generated.swift */; };
 		AC25F3AAB92EB797A91C3C48 /* JobSearchDocuments in Frameworks */ = {isa = PBXBuildFile; productRef = 6F08EAC8E536687971022581 /* JobSearchDocuments */; };
 		BDA9E121ED12D2276884DD83 /* JobSearchScheduling in Frameworks */ = {isa = PBXBuildFile; productRef = A9AEC19198EB7C289001DA47 /* JobSearchScheduling */; };
 		D65D5F73D5DF4842B7D09E1D /* JobSearchAI in Frameworks */ = {isa = PBXBuildFile; productRef = 2451B2ACB6653F93409E0705 /* JobSearchAI */; };
+		DB38CFBB0C2E8F72BA240D11 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163BA7DDB1471925BB5545C5 /* ProfileView.swift */; };
 		E80F1D9BD28B0961092505BA /* JobSearchDiscovery in Frameworks */ = {isa = PBXBuildFile; productRef = 02AF8FE7B3D1FA3366475224 /* JobSearchDiscovery */; };
+		ED73FDB54D3AA423020F86A2 /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F6A0F3E6D63427C6DE79BC /* SharedComponents.swift */; };
+		F11DD7AC4DAD273906176928 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49A14BE91C1BB65206D9C304 /* SettingsView.swift */; };
 		FC6B958D9357C7B20936380F /* JobSearchDiscovery in Frameworks */ = {isa = PBXBuildFile; productRef = C03833ACDE915FE7FD0E5999 /* JobSearchDiscovery */; };
 /* End PBXBuildFile section */
 
@@ -55,17 +65,27 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		163BA7DDB1471925BB5545C5 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchAssistantSchedulerApp.swift; sourceTree = "<group>"; };
 		2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchAssistantApp.swift; sourceTree = "<group>"; };
 		269D144DFFE4A2D74B18A81C /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		299B6677B6276460A0696986 /* Branding.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Branding.generated.swift; sourceTree = "<group>"; };
+		2C1EC43A55D64BDB2EF7327F /* PresentationServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationServices.swift; sourceTree = "<group>"; };
+		2CB2CBBAEA6DC81DEE20E3EC /* ApplicationPreparationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationPreparationView.swift; sourceTree = "<group>"; };
+		48F6A0F3E6D63427C6DE79BC /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
+		49A14BE91C1BB65206D9C304 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4C9503A6C12DCC4668DD3390 /* SystemSettingsPresentationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSettingsPresentationService.swift; sourceTree = "<group>"; };
 		6713FD3CCCD0EC7FEDFA1A07 /* JobSearchAssistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobSearchAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7AB3A64092DFB96A6B1A3972 /* JobSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchView.swift; sourceTree = "<group>"; };
 		89C986F6C928CDA80371BC0F /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellView.swift; sourceTree = "<group>"; };
 		8F88D5F08CE7FCA7D4CFF4E3 /* JobSearchAssistantScheduler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobSearchAssistantScheduler.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A89655F61C4BC675C7B822A8 /* AppSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSmokeTests.swift; sourceTree = "<group>"; };
+		B19C9B7E8DAEF9F94FEC0C7F /* PresentationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationModels.swift; sourceTree = "<group>"; };
 		D95ACB67EBEC188DC19A7222 /* job-search-assistant */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "job-search-assistant"; path = .; sourceTree = SOURCE_ROOT; };
 		DD303811CD878052E76941EE /* JobSearchAssistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobSearchAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchTests.swift; sourceTree = "<group>"; };
+		E3125B11DAC612529D6163DB /* SchedulerRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulerRuntime.swift; sourceTree = "<group>"; };
+		EBCEDE1F4D66BD45E98F2074 /* AppViewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModels.swift; sourceTree = "<group>"; };
 		F4AD41EB6E70A22FFB8C0CDA /* JobSearchAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobSearchAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCEEE9F1E56ECFAC6F32781D /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -110,6 +130,14 @@
 			path = Generated;
 			sourceTree = "<group>";
 		};
+		360840D5B1869CBA42B3F746 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B19C9B7E8DAEF9F94FEC0C7F /* PresentationModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		3C97B23D51364CD9B42F4FF4 /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -127,6 +155,14 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		44317C8EA718A0DC0DF791DB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				48F6A0F3E6D63427C6DE79BC /* SharedComponents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		47F52A78E83842C35423E0A4 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -135,9 +171,31 @@
 			path = AppTests;
 			sourceTree = "<group>";
 		};
+		4DB0BFFE7F4ABBB78BFD92CB /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				2C1EC43A55D64BDB2EF7327F /* PresentationServices.swift */,
+				4C9503A6C12DCC4668DD3390 /* SystemSettingsPresentationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		740900069B0489673052242A /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				163BA7DDB1471925BB5545C5 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
 		778E0E0735D0E803F5C29655 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				CBB783B9BAE55989C6D34715 /* ApplicationPreparation */,
+				B86E023B910E5ED692B96986 /* JobSearch */,
+				740900069B0489673052242A /* Profile */,
+				E483301066738D7EDC609D3A /* Settings */,
+				44317C8EA718A0DC0DF791DB /* Shared */,
 				89C986F6C928CDA80371BC0F /* AppShellView.swift */,
 			);
 			path = Features;
@@ -149,6 +207,22 @@
 				E225C8E5C3A455B7F066C6BD /* AppLaunchTests.swift */,
 			);
 			path = AppUITests;
+			sourceTree = "<group>";
+		};
+		B86E023B910E5ED692B96986 /* JobSearch */ = {
+			isa = PBXGroup;
+			children = (
+				7AB3A64092DFB96A6B1A3972 /* JobSearchView.swift */,
+			);
+			path = JobSearch;
+			sourceTree = "<group>";
+		};
+		CBB783B9BAE55989C6D34715 /* ApplicationPreparation */ = {
+			isa = PBXGroup;
+			children = (
+				2CB2CBBAEA6DC81DEE20E3EC /* ApplicationPreparationView.swift */,
+			);
+			path = ApplicationPreparation;
 			sourceTree = "<group>";
 		};
 		D856743FAEE5290B5B019B51 /* Products */ = {
@@ -167,17 +241,37 @@
 			children = (
 				778E0E0735D0E803F5C29655 /* Features */,
 				1A2F5EFE0FF907C6CFA243D8 /* Generated */,
+				360840D5B1869CBA42B3F746 /* Models */,
+				4DB0BFFE7F4ABBB78BFD92CB /* Services */,
+				F09529DD36D779D7EE420492 /* ViewModels */,
 				2342C4DC343CAF4A7593854E /* JobSearchAssistantApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		E483301066738D7EDC609D3A /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				49A14BE91C1BB65206D9C304 /* SettingsView.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		E6867CF57FF0F374BA668186 /* Scheduler */ = {
 			isa = PBXGroup;
 			children = (
 				1C0757B4AC94D12FE014106C /* JobSearchAssistantSchedulerApp.swift */,
+				E3125B11DAC612529D6163DB /* SchedulerRuntime.swift */,
 			);
 			path = Scheduler;
+			sourceTree = "<group>";
+		};
+		F09529DD36D779D7EE420492 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				EBCEDE1F4D66BD45E98F2074 /* AppViewModels.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 		F9F726A5D2CB6FEADC91BD37 = {
@@ -385,8 +479,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				632DA5CCC9A842C359BD9E13 /* AppShellView.swift in Sources */,
+				921B2ADAEC845A8B2C4ADC18 /* AppViewModels.swift in Sources */,
+				2D644035686D182E53908AB5 /* ApplicationPreparationView.swift in Sources */,
 				A9C901098E07E2B953F9D1C5 /* Branding.generated.swift in Sources */,
 				75C627B47304C8AD74B3F344 /* JobSearchAssistantApp.swift in Sources */,
+				3FC093B9EA01C7C96E4080A4 /* JobSearchView.swift in Sources */,
+				9D2B9628F705C65D83B42EC1 /* PresentationModels.swift in Sources */,
+				7928CBFD9B424AC6AC782652 /* PresentationServices.swift in Sources */,
+				DB38CFBB0C2E8F72BA240D11 /* ProfileView.swift in Sources */,
+				F11DD7AC4DAD273906176928 /* SettingsView.swift in Sources */,
+				ED73FDB54D3AA423020F86A2 /* SharedComponents.swift in Sources */,
+				2145EDBAC30F681CDBA7BA49 /* SystemSettingsPresentationService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,6 +498,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0BD1B0F83D26AFAEEB6506F /* JobSearchAssistantSchedulerApp.swift in Sources */,
+				393CAFC5485307D719C88BE0 /* SchedulerRuntime.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

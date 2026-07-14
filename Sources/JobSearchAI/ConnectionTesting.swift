@@ -61,4 +61,3 @@ public actor OpenAIConnectionTester {
         )
     }
 }
-

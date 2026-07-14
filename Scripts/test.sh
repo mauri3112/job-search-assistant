@@ -6,6 +6,8 @@ cd "${ROOT}"
 
 swift build
 swift run JobSearchValidation
+./Scripts/typecheck-native.sh
+swiftc -frontend -parse Tests/**/*.swift AppTests/**/*.swift AppUITests/**/*.swift
 
 if xcodebuild -version >/dev/null 2>&1; then
   swift test
@@ -18,4 +20,3 @@ if xcodebuild -version >/dev/null 2>&1; then
 else
   echo "Skipped XCTest/UI tests: full Xcode is not installed or selected." >&2
 fi
-

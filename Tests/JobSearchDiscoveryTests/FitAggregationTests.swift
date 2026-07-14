@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import JobSearchDiscovery
 
 final class FitAggregationTests: XCTestCase {
@@ -25,4 +26,3 @@ final class FitAggregationTests: XCTestCase {
         XCTAssertEqual(result.overall, 25)
     }
 }
-

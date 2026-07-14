@@ -1,19 +1,20 @@
 import Foundation
 import XCTest
+
 @testable import JobSearchAI
 
 final class OpenAIResponsesClientTests: XCTestCase {
     func testStructuredWebSearchRequestDisablesStorageAndDecodesUsage() async throws {
         let response = """
-        {
-          "id":"resp_1","model":"gpt-5.6-terra","status":"completed",
-          "output":[
-            {"type":"web_search_call","action":{"sources":[{"url":"https://example.com/job","title":"Job"}]}},
-            {"type":"message","content":[{"type":"output_text","text":"{\\"ok\\":true}","annotations":[]}]}
-          ],
-          "usage":{"input_tokens":12,"input_tokens_details":{"cached_tokens":2},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":17}
-        }
-        """
+            {
+              "id":"resp_1","model":"gpt-5.6-terra","status":"completed",
+              "output":[
+                {"type":"web_search_call","action":{"sources":[{"url":"https://example.com/job","title":"Job"}]}},
+                {"type":"message","content":[{"type":"output_text","text":"{\\"ok\\":true}","annotations":[]}]}
+              ],
+              "usage":{"input_tokens":12,"input_tokens_details":{"cached_tokens":2},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":1},"total_tokens":17}
+            }
+            """
         let transport = CapturingTransport(data: Data(response.utf8), status: 200)
         let client = OpenAIResponsesClient(transport: transport) { "test-key" }
         let schema = JSONSchema(
@@ -26,13 +27,14 @@ final class OpenAIResponsesClientTests: XCTestCase {
             ])
         )
 
-        let result = try await client.respond(to: LLMRequest(
-            model: "gpt-5.6-terra",
-            protectedInstructions: "Return the schema.",
-            userInput: "Probe",
-            schema: schema,
-            webSearch: WebSearchConfiguration()
-        ))
+        let result = try await client.respond(
+            to: LLMRequest(
+                model: "gpt-5.6-terra",
+                protectedInstructions: "Return the schema.",
+                userInput: "Probe",
+                schema: schema,
+                webSearch: WebSearchConfiguration()
+            ))
 
         XCTAssertEqual(result.usage.totalTokens, 17)
         XCTAssertEqual(result.sources.map(\.url.absoluteString), ["https://example.com/job"])
@@ -78,4 +80,3 @@ private actor CapturingTransport: HTTPTransport {
 
     func lastRequest() -> URLRequest? { request }
 }
-

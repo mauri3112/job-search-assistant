@@ -130,7 +130,8 @@ struct ProfileView: View {
     @ViewBuilder
     private var documentPreview: some View {
         if let id = model.selectedDocumentID,
-           let document = model.documents.first(where: { $0.id == id }) {
+            let document = model.documents.first(where: { $0.id == id })
+        {
             VStack(spacing: 0) {
                 PaneHeader(title: document.name, subtitle: document.detail) {
                     if document.kind == .cv {
@@ -157,20 +158,26 @@ struct ProfileView: View {
                                 .frame(width: 58, height: 72)
                                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
                             VStack(alignment: .leading, spacing: 7) {
-                                Label(document.isEnabled ? "Included in profile scans" : "Excluded from profile scans", systemImage: document.isEnabled ? "checkmark.circle.fill" : "circle.slash")
+                                Label(
+                                    document.isEnabled ? "Included in profile scans" : "Excluded from profile scans",
+                                    systemImage: document.isEnabled ? "checkmark.circle.fill" : "circle.slash")
                                 Text("Tags: \(document.tags.joined(separator: ", "))")
                                     .foregroundStyle(.secondary)
-                                Text("The real document service will render PDFKit or sanitized HTML here. This preview state exercises selection and metadata without reading files from SwiftUI.")
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
+                                Text(
+                                    "The real document service will render PDFKit or sanitized HTML here. This preview state exercises selection and metadata without reading files from SwiftUI."
+                                )
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
                             }
                         }
                         Divider()
                         Text("Extracted text preview")
                             .font(.headline)
-                        Text("Product engineer with experience creating accessible native applications, collaborating with design and research, and delivering complex features from discovery through launch…")
-                            .textSelection(.enabled)
-                            .lineSpacing(4)
+                        Text(
+                            "Product engineer with experience creating accessible native applications, collaborating with design and research, and delivering complex features from discovery through launch…"
+                        )
+                        .textSelection(.enabled)
+                        .lineSpacing(4)
                     }
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -261,9 +268,12 @@ private struct ProfileEditorView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("Profile photo")
                             .font(.headline)
-                        Text(model.hasPhoto ? "Local photo · ready for application packages" : "No profile photo selected")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text(
+                            model.hasPhoto
+                                ? "Local photo · ready for application packages" : "No profile photo selected"
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                         Button(model.hasPhoto ? "Remove photo" : "Add sample photo") {
                             model.togglePhoto()
                         }
@@ -384,7 +394,10 @@ private struct ChatBubble: View {
                 .textSelection(.enabled)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 9)
-                .background(message.role == .user ? Color.accentColor : Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+                .background(
+                    message.role == .user ? Color.accentColor : Color(nsColor: .controlBackgroundColor),
+                    in: RoundedRectangle(cornerRadius: 12)
+                )
                 .foregroundStyle(message.role == .user ? .white : .primary)
             if message.role == .assistant { Spacer(minLength: 80) }
         }
@@ -399,8 +412,10 @@ private struct ScanPreflightView: View {
         VStack(alignment: .leading, spacing: 18) {
             Label("Scan profile documents", systemImage: "sparkles")
                 .font(.title2.weight(.semibold))
-            Text("The enabled files below will be analyzed. Nothing is changed until you review and apply individual proposals.")
-                .foregroundStyle(.secondary)
+            Text(
+                "The enabled files below will be analyzed. Nothing is changed until you review and apply individual proposals."
+            )
+            .foregroundStyle(.secondary)
             GroupBox("Included documents") {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(model.enabledDocuments) { document in
@@ -410,9 +425,12 @@ private struct ScanPreflightView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 4)
             }
-            Label("Confirmed values are protected and conflicting proposals start unselected.", systemImage: "checkmark.shield")
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            Label(
+                "Confirmed values are protected and conflicting proposals start unselected.",
+                systemImage: "checkmark.shield"
+            )
+            .font(.callout)
+            .foregroundStyle(.secondary)
             Spacer()
             HStack {
                 Spacer()
@@ -436,7 +454,8 @@ private struct ProfilePatchReviewView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PaneHeader(title: "Review proposed changes", subtitle: "Only selected changes create a new profile version") {
+            PaneHeader(title: "Review proposed changes", subtitle: "Only selected changes create a new profile version")
+            {
                 Button("Select safe changes") { model.selectAllSafePatches() }
                     .help("Select all proposals that do not conflict with confirmed values")
             }

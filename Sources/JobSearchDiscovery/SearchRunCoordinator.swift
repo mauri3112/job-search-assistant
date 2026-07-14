@@ -110,7 +110,9 @@ public actor SearchRunCoordinator<Analyzer: JobAnalyzer> {
             do {
                 let discovered = try await provider.discover(using: plan)
                 for candidate in discovered {
-                    guard let canonical = URLCanonicalizer().canonicalize(candidate.url), seenURLs.insert(canonical).inserted else { continue }
+                    guard let canonical = URLCanonicalizer().canonicalize(candidate.url),
+                        seenURLs.insert(canonical).inserted
+                    else { continue }
                     var normalized = candidate
                     normalized.url = canonical
                     candidates.append(normalized)
@@ -138,7 +140,8 @@ public actor SearchRunCoordinator<Analyzer: JobAnalyzer> {
                 let job = try extractor.extract(from: page)
                 guard job.appearsToBeJob else {
                     skippedCount += 1
-                    continuation.yield(.candidateSkipped(candidate, reason: DiscoveryError.notAJob.localizedDescription))
+                    continuation.yield(
+                        .candidateSkipped(candidate, reason: DiscoveryError.notAJob.localizedDescription))
                     continue
                 }
                 let analysis = try await analyzer.analyze(job)
@@ -170,4 +173,3 @@ public actor SearchRunCoordinator<Analyzer: JobAnalyzer> {
         continuation.finish()
     }
 }
-

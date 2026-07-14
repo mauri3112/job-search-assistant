@@ -44,10 +44,10 @@ public actor StructuredOutputService {
         var repairRequest = request
         repairRequest.userInput += """
 
-        REPAIR REQUEST:
-        The previous answer could not be accepted: \(failure)
-        Return a new answer that strictly matches the unchanged JSON schema. Do not add commentary.
-        """
+            REPAIR REQUEST:
+            The previous answer could not be accepted: \(failure)
+            Return a new answer that strictly matches the unchanged JSON schema. Do not add commentary.
+            """
         let response = try await provider.respond(to: repairRequest)
         do {
             return try decode(type, from: response, repaired: true)
@@ -74,8 +74,10 @@ public actor StructuredOutputService {
     private static func conciseDescription(of error: DecodingError) -> String {
         switch error {
         case .keyNotFound(let key, _): "Missing required field \(key.stringValue)."
-        case .typeMismatch(_, let context): "Type mismatch at \(context.codingPath.map(\.stringValue).joined(separator: "."))."
-        case .valueNotFound(_, let context): "Missing value at \(context.codingPath.map(\.stringValue).joined(separator: "."))."
+        case .typeMismatch(_, let context):
+            "Type mismatch at \(context.codingPath.map(\.stringValue).joined(separator: "."))."
+        case .valueNotFound(_, let context):
+            "Missing value at \(context.codingPath.map(\.stringValue).joined(separator: "."))."
         case .dataCorrupted: "The JSON contained an invalid value."
         @unknown default: "The JSON did not match the required schema."
         }
@@ -103,4 +105,3 @@ public actor TokenBudgetGate {
         (consumedTokens, maximumTokens)
     }
 }
-

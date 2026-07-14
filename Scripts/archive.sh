@@ -11,9 +11,14 @@ fi
 
 xcodegen generate
 mkdir -p build
-xcodebuild archive \
-  -project JobSearchAssistant.xcodeproj \
-  -scheme JobSearchAssistant \
-  -configuration Release \
+arguments=(
+  archive
+  -project JobSearchAssistant.xcodeproj
+  -scheme JobSearchAssistant
+  -configuration Release
   -archivePath build/JobSearchAssistant.xcarchive
-
+)
+if [[ "${UNSIGNED_BUILD:-0}" == "1" ]]; then
+  arguments+=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO)
+fi
+xcodebuild "${arguments[@]}"

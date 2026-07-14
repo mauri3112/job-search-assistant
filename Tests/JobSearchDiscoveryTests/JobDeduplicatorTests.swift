@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import JobSearchDiscovery
 
 final class JobDeduplicatorTests: XCTestCase {
@@ -21,4 +22,3 @@ final class JobDeduplicatorTests: XCTestCase {
         XCTAssertTrue(JobDeduplicator().matches(first, third))
     }
 }
-

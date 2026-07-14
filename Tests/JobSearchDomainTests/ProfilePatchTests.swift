@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import JobSearchDomain
 
 final class ProfilePatchTests: XCTestCase {
@@ -9,11 +10,12 @@ final class ProfilePatchTests: XCTestCase {
     }
 
     func testConfirmedConflictIsNotSelectedByDefault() {
-        let base = ProfileVersion(snapshot: ProfileSnapshot(fields: [
-            "location": ProfileFieldValue(
-                value: .string("Berlin"), authority: .userConfirmed
-            ),
-        ]))
+        let base = ProfileVersion(
+            snapshot: ProfileSnapshot(fields: [
+                "location": ProfileFieldValue(
+                    value: .string("Berlin"), authority: .userConfirmed
+                )
+            ]))
         let conflict = ProfilePatchOperation(
             fieldKey: "location", proposedValue: .string("Hamburg"), authority: .extractedFact
         )
@@ -26,19 +28,22 @@ final class ProfilePatchTests: XCTestCase {
     }
 
     func testConfirmedConflictRequiresExplicitConflictAcceptance() throws {
-        let base = ProfileVersion(snapshot: ProfileSnapshot(fields: [
-            "location": ProfileFieldValue(
-                value: .string("Berlin"), authority: .userConfirmed
-            ),
-        ]))
+        let base = ProfileVersion(
+            snapshot: ProfileSnapshot(fields: [
+                "location": ProfileFieldValue(
+                    value: .string("Berlin"), authority: .userConfirmed
+                )
+            ]))
         let operation = ProfilePatchOperation(
             fieldKey: "location", proposedValue: .string("Hamburg"), authority: .userCorrection
         )
         let proposal = ProfilePatchProposal(baseVersionID: base.id, operations: [operation])
 
-        XCTAssertThrowsError(try ProfilePatchEngine.apply(
-            proposal: proposal, to: base, selectedOperationIDs: [operation.id]
-        )) { error in
+        XCTAssertThrowsError(
+            try ProfilePatchEngine.apply(
+                proposal: proposal, to: base, selectedOperationIDs: [operation.id]
+            )
+        ) { error in
             XCTAssertEqual(error as? DomainError, .confirmedValueConflict(field: "location"))
         }
 
@@ -56,9 +61,11 @@ final class ProfilePatchTests: XCTestCase {
         let newer = ProfileVersion(parentID: base.id)
         let proposal = ProfilePatchProposal(baseVersionID: base.id, operations: [])
 
-        XCTAssertThrowsError(try ProfilePatchEngine.apply(
-            proposal: proposal, to: newer, selectedOperationIDs: []
-        )) { error in
+        XCTAssertThrowsError(
+            try ProfilePatchEngine.apply(
+                proposal: proposal, to: newer, selectedOperationIDs: []
+            )
+        ) { error in
             XCTAssertEqual(
                 error as? DomainError,
                 .staleVersion(expected: base.id, actual: newer.id)

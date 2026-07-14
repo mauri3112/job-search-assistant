@@ -105,12 +105,14 @@ public struct FitDimension: Codable, Hashable, Sendable {
 }
 
 public struct FitRubric: Codable, Hashable, Sendable {
-    public static let version1 = FitRubric(version: 1, weights: [
-        .roleAndTasks: 20, .requiredSkills: 20, .preferredSkills: 10,
-        .experienceAndSeniority: 15, .domain: 10, .education: 5,
-        .language: 7, .locationAndRemote: 7, .employmentConditions: 3,
-        .candidatePreferences: 3,
-    ])
+    public static let version1 = FitRubric(
+        version: 1,
+        weights: [
+            .roleAndTasks: 20, .requiredSkills: 20, .preferredSkills: 10,
+            .experienceAndSeniority: 15, .domain: 10, .education: 5,
+            .language: 7, .locationAndRemote: 7, .employmentConditions: 3,
+            .candidatePreferences: 3,
+        ])
 
     public var version: Int
     public var weights: [FitDimensionKind: Double]

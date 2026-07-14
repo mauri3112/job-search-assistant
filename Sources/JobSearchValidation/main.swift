@@ -50,4 +50,70 @@ for prompt in PromptKind.allCases {
     }
 }
 
+let validationDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(
+    "JobSearchValidation-\(UUID().uuidString)",
+    isDirectory: true
+)
+try FileManager.default.createDirectory(at: validationDirectory, withIntermediateDirectories: true)
+defer { try? FileManager.default.removeItem(at: validationDirectory) }
+
+let database = try AppDatabase(
+    path: validationDirectory.appendingPathComponent("validation.sqlite").path
+)
+let profiles = ProfileRepository(database: database)
+let original = ProfileVersion(
+    snapshot: ProfileSnapshot(fields: [
+        "headline": ProfileFieldValue(value: .string("Designer"), authority: .extractedFact)
+    ]))
+try await profiles.saveVersion(original)
+let operation = ProfilePatchOperation(
+    fieldKey: "headline",
+    proposedValue: .string("Product Designer"),
+    authority: .userCorrection
+)
+let proposal = ProfilePatchProposal(baseVersionID: original.id, operations: [operation])
+try await profiles.saveProposal(proposal)
+let applied = try await profiles.apply(
+    proposalID: proposal.id,
+    selectedOperationIDs: [operation.id],
+    confirmedConflictOperationIDs: [],
+    changeSummary: "Validation"
+)
+guard applied.parentID == original.id,
+    applied.snapshot.fields["headline"]?.value == .string("Product Designer"),
+    try await profiles.history().count == 2
+else {
+    fatalError("Profile persistence validation failed")
+}
+
+let leases = OperationLeaseRepository(database: database)
+let validationDate = Date(timeIntervalSince1970: 1_000)
+guard
+    try await leases.acquire(
+        name: "validation",
+        owner: "first",
+        duration: 60,
+        now: validationDate
+    ) != nil,
+    try await leases.acquire(
+        name: "validation",
+        owner: "second",
+        duration: 60,
+        now: validationDate
+    ) == nil
+else {
+    fatalError("Cross-process lease validation failed")
+}
+
+let schedule = try SearchSchedule(
+    configurationID: .init(),
+    weekdays: Set(Weekday.allCases),
+    localTime: LocalTime(hour: 8, minute: 0),
+    timeZoneIdentifier: "Europe/Berlin",
+    createdAt: Date(timeIntervalSince1970: 0)
+)
+guard DueSearchPlanner().dueSearch(for: schedule, now: .now) != nil else {
+    fatalError("Schedule catch-up validation failed")
+}
+
 print("JobSearchKit validation passed")

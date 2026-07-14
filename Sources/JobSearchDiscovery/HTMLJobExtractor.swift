@@ -3,7 +3,9 @@ import SwiftSoup
 
 public struct CareerPageLinkDiscoverer: Sendable {
     private static let positiveTerms = ["job", "career", "position", "vacancy", "opening", "stelle", "karriere"]
-    private static let negativeTerms = ["login", "sign-in", "privacy", "cookie", "imprint", "legal", "account", "newsletter"]
+    private static let negativeTerms = [
+        "login", "sign-in", "privacy", "cookie", "imprint", "legal", "account", "newsletter",
+    ]
     private let canonicalizer = URLCanonicalizer()
 
     public init() {}
@@ -16,10 +18,12 @@ public struct CareerPageLinkDiscoverer: Sendable {
             let label = ((try? link.text()) ?? "").lowercased()
             let href = (try? link.attr("abs:href")) ?? ""
             guard let url = URL(string: href), let canonical = canonicalizer.canonicalize(url),
-                  canonical.scheme == "https" else { continue }
+                canonical.scheme == "https"
+            else { continue }
             let searchable = "\(label) \(canonical.path.lowercased())"
             guard Self.positiveTerms.contains(where: searchable.contains),
-                  !Self.negativeTerms.contains(where: searchable.contains), seen.insert(canonical).inserted else { continue }
+                !Self.negativeTerms.contains(where: searchable.contains), seen.insert(canonical).inserted
+            else { continue }
             result.append(canonical)
             if result.count >= limit { break }
         }
@@ -34,7 +38,8 @@ public struct StaticHTMLJobExtractor: JobPageExtractor, Sendable {
 
     public func extract(from page: JobPage) throws -> ExtractedJob {
         let document = try SwiftSoup.parse(page.html, page.finalURL.absoluteString)
-        try document.select("script:not([type=application/ld+json]), style, noscript, iframe, object, embed, form").remove()
+        try document.select("script:not([type=application/ld+json]), style, noscript, iframe, object, embed, form")
+            .remove()
         let canonicalHint = try document.select("link[rel=canonical]").first().flatMap { element -> URL? in
             let value = try element.attr("abs:href")
             return URL(string: value)
@@ -46,7 +51,10 @@ public struct StaticHTMLJobExtractor: JobPageExtractor, Sendable {
         let title = structured?.title ?? headingTitle
         let description = structured?.description.flatMap(Self.visibleText(fromHTML:)) ?? visibleText
         let pageSignals = "\(title ?? "") \(description.prefix(1_000)) \(canonicalURL.path)".lowercased()
-        let appearsToBeJob = structured != nil || (["job", "position", "vacancy", "role", "stelle"].contains { pageSignals.contains($0) } && description.count > 150)
+        let appearsToBeJob =
+            structured != nil
+            || (["job", "position", "vacancy", "role", "stelle"].contains { pageSignals.contains($0) }
+                && description.count > 150)
 
         return ExtractedJob(
             canonicalURL: canonicalURL,
@@ -68,7 +76,8 @@ public struct StaticHTMLJobExtractor: JobPageExtractor, Sendable {
         for element in try document.select("script[type=application/ld+json]") {
             let text = try element.data().isEmpty ? element.html() : element.data()
             guard let data = text.data(using: .utf8), let value = try? JSONSerialization.jsonObject(with: data),
-                  let object = Self.findJobPosting(in: value) else { continue }
+                let object = Self.findJobPosting(in: value)
+            else { continue }
             return StructuredJob(object: object)
         }
         return nil
@@ -77,8 +86,10 @@ public struct StaticHTMLJobExtractor: JobPageExtractor, Sendable {
     private static func findJobPosting(in value: Any) -> [String: Any]? {
         if let object = value as? [String: Any] {
             let type = object["@type"]
-            if (type as? String)?.caseInsensitiveCompare("JobPosting") == .orderedSame ||
-                (type as? [String])?.contains(where: { $0.caseInsensitiveCompare("JobPosting") == .orderedSame }) == true {
+            if (type as? String)?.caseInsensitiveCompare("JobPosting") == .orderedSame
+                || (type as? [String])?.contains(where: { $0.caseInsensitiveCompare("JobPosting") == .orderedSame })
+                    == true
+            {
                 return object
             }
             if let graph = object["@graph"], let found = findJobPosting(in: graph) { return found }
@@ -116,12 +127,17 @@ private struct StructuredJob {
         description = object["description"] as? String
         datePosted = object["datePosted"] as? String
         validThrough = object["validThrough"] as? String
-        employmentType = (object["employmentType"] as? String) ?? (object["employmentType"] as? [String])?.joined(separator: ", ")
+        employmentType =
+            (object["employmentType"] as? String) ?? (object["employmentType"] as? [String])?.joined(separator: ", ")
         applicationURL = object["url"] as? String
-        if let organization = object["hiringOrganization"] as? [String: Any] { company = organization["name"] as? String }
+        if let organization = object["hiringOrganization"] as? [String: Any] {
+            company = organization["name"] as? String
+        }
         if let identifierObject = object["identifier"] as? [String: Any] {
             identifier = identifierObject["value"] as? String
-        } else { identifier = object["identifier"] as? String }
+        } else {
+            identifier = object["identifier"] as? String
+        }
         location = Self.locationText(object["jobLocation"])
         salary = Self.salaryText(object["baseSalary"])
     }

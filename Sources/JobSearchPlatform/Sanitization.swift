@@ -1,6 +1,6 @@
+import Darwin
 import Foundation
 import SwiftSoup
-import Darwin
 
 public enum FilenameSanitizer {
     public static func sanitize(_ input: String, fallback: String = "file", maxLength: Int = 120) -> String {
@@ -24,12 +24,13 @@ public enum FilenameSanitizer {
 public enum PublicURLSanitizer {
     public static func sanitize(_ input: String) -> URL? {
         guard var components = URLComponents(string: input.trimmingCharacters(in: .whitespacesAndNewlines)),
-              components.scheme?.lowercased() == "https",
-              components.user == nil,
-              components.password == nil,
-              let host = components.host?.lowercased(),
-              !host.isEmpty,
-              !isPrivateOrLocal(host) else { return nil }
+            components.scheme?.lowercased() == "https",
+            components.user == nil,
+            components.password == nil,
+            let host = components.host?.lowercased(),
+            !host.isEmpty,
+            !isPrivateOrLocal(host)
+        else { return nil }
         components.fragment = nil
         components.host = host
         if components.port == 443 { components.port = nil }
@@ -59,7 +60,8 @@ public enum PublicURLSanitizer {
             let isUniqueLocal = (octets[0] & 0xFE) == 0xFC
             let isLinkLocal = octets[0] == 0xFE && (octets[1] & 0xC0) == 0x80
             let isMulticast = octets[0] == 0xFF
-            let isIPv4Mapped = octets[0..<10].allSatisfy { $0 == 0 }
+            let isIPv4Mapped =
+                octets[0..<10].allSatisfy { $0 == 0 }
                 && octets[10] == 0xFF && octets[11] == 0xFF
             if isIPv4Mapped {
                 let mapped = Array(octets[12...15])
@@ -86,7 +88,8 @@ public struct HTMLSanitizer: Sendable {
             .removeAttributes("*", "style", "class", "id")
             .addEnforcedAttribute("a", "rel", "noreferrer noopener nofollow")
         let cleaned = try SwiftSoup.clean(html, baseURL?.absoluteString ?? "", whitelist) ?? ""
-        return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"></head><body>\(cleaned)</body></html>"
+        return
+            "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"></head><body>\(cleaned)</body></html>"
     }
 }
 

@@ -64,4 +64,3 @@ public struct ConfiguredSourceDiscoveryProvider: JobDiscoveryProvider, Sendable 
         return urls.map { DiscoveryCandidate(url: $0, source: source.name) }
     }
 }
-

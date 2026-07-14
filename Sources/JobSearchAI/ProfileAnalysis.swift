@@ -14,7 +14,10 @@ public struct ProfileDocumentPageInput: Codable, Sendable, Equatable {
     }
 }
 
-public enum ProposedProfileValueKind: String, Codable, Sendable { case extractedFact = "extracted_fact"; case inference }
+public enum ProposedProfileValueKind: String, Codable, Sendable {
+    case extractedFact = "extracted_fact"
+    case inference
+}
 
 public struct ProposedProfileEvidence: Codable, Sendable, Equatable {
     public var documentID: String
@@ -86,7 +89,9 @@ public struct OpenAIProfileAnalyzer: ProfileAnalyzer, Sendable {
     }
 
     public func analyze(pages: [ProfileDocumentPageInput], model: String) async throws -> ProfileAnalysisProposal {
-        guard !pages.isEmpty else { throw LLMProviderError.invalidRequest("At least one extracted CV page is required.") }
+        guard !pages.isEmpty else {
+            throw LLMProviderError.invalidRequest("At least one extracted CV page is required.")
+        }
         let prompt = try promptCatalog.load(.profileAnalysis)
         let compactPages = pages.prefix(500).map { page in
             """
@@ -177,16 +182,16 @@ public struct OpenAIProfileChatProvider: ProfileChatProvider, Sendable {
     ) async throws -> ProfileChatResult {
         let prompt = try promptCatalog.load(.profilePatch)
         let input = """
-        BASE PROFILE VERSION: \(profileVersion)
-        CURRENT STRUCTURED PROFILE:
-        \(profileJSON)
+            BASE PROFILE VERSION: \(profileVersion)
+            CURRENT STRUCTURED PROFILE:
+            \(profileJSON)
 
-        RECENT CONVERSATION:
-        \(conversation.suffix(20).joined(separator: "\n"))
+            RECENT CONVERSATION:
+            \(conversation.suffix(20).joined(separator: "\n"))
 
-        USER MESSAGE:
-        \(message)
-        """
+            USER MESSAGE:
+            \(message)
+            """
         let result: StructuredLLMResult<WireChat> = try await structuredOutput.generate(
             WireChat.self,
             request: LLMRequest(
@@ -224,12 +229,16 @@ private struct WireProposal: Codable, Sendable {
         var domainValue: ProposedProfileValue {
             ProposedProfileValue(
                 fieldPath: fieldPath, value: Self.decodeValue(valueJSON), kind: kind, confidence: confidence,
-                evidence: evidence.map { ProposedProfileEvidence(documentID: $0.documentID, pageNumber: $0.pageNumber, snippet: $0.snippet) }
+                evidence: evidence.map {
+                    ProposedProfileEvidence(documentID: $0.documentID, pageNumber: $0.pageNumber, snippet: $0.snippet)
+                }
             )
         }
 
         private static func decodeValue(_ string: String) -> JSONValue {
-            guard let data = string.data(using: .utf8), let value = try? JSONDecoder().decode(JSONValue.self, from: data) else {
+            guard let data = string.data(using: .utf8),
+                let value = try? JSONDecoder().decode(JSONValue.self, from: data)
+            else {
                 return .string(string)
             }
             return value
@@ -255,9 +264,10 @@ private struct WireChat: Codable, Sendable {
             )
         }
 
-
         private static func decodeValue(_ string: String) -> JSONValue {
-            guard let data = string.data(using: .utf8), let value = try? JSONDecoder().decode(JSONValue.self, from: data) else {
+            guard let data = string.data(using: .utf8),
+                let value = try? JSONDecoder().decode(JSONValue.self, from: data)
+            else {
                 return .string(string)
             }
             return value
@@ -272,8 +282,8 @@ private enum ProfileSchemas {
     static let nullableString: JSONValue = .object(["type": .array([.string("string"), .string("null")])])
 }
 
-private extension OpenAIProfileAnalyzer {
-    static let schema = JSONSchema(
+extension OpenAIProfileAnalyzer {
+    fileprivate static let schema = JSONSchema(
         name: "profile_analysis",
         schema: .object([
             "type": .string("object"),
@@ -285,9 +295,17 @@ private extension OpenAIProfileAnalyzer {
                         "type": .string("object"),
                         "properties": .object([
                             "fieldPath": .object(["type": .string("string")]),
-                            "valueJSON": .object(["type": .string("string"), "description": .string("The field value serialized as compact JSON.")]),
-                            "kind": .object(["type": .string("string"), "enum": .array([.string("extracted_fact"), .string("inference")])]),
-                            "confidence": .object(["type": .string("number"), "minimum": .number(0), "maximum": .number(1)]),
+                            "valueJSON": .object([
+                                "type": .string("string"),
+                                "description": .string("The field value serialized as compact JSON."),
+                            ]),
+                            "kind": .object([
+                                "type": .string("string"),
+                                "enum": .array([.string("extracted_fact"), .string("inference")]),
+                            ]),
+                            "confidence": .object([
+                                "type": .string("number"), "minimum": .number(0), "maximum": .number(1),
+                            ]),
                             "evidence": .object([
                                 "type": .string("array"),
                                 "items": .object([
@@ -302,7 +320,8 @@ private extension OpenAIProfileAnalyzer {
                                 ]),
                             ]),
                         ]),
-                        "required": .array(["fieldPath", "valueJSON", "kind", "confidence", "evidence"].map(JSONValue.string)),
+                        "required": .array(
+                            ["fieldPath", "valueJSON", "kind", "confidence", "evidence"].map(JSONValue.string)),
                         "additionalProperties": .bool(false),
                     ]),
                 ]),
@@ -314,8 +333,8 @@ private extension OpenAIProfileAnalyzer {
     )
 }
 
-private extension OpenAIProfileChatProvider {
-    static let schema = JSONSchema(
+extension OpenAIProfileChatProvider {
+    fileprivate static let schema = JSONSchema(
         name: "profile_chat_response",
         schema: .object([
             "type": .string("object"),
@@ -326,7 +345,10 @@ private extension OpenAIProfileChatProvider {
                     "items": .object([
                         "type": .string("object"),
                         "properties": .object([
-                            "operation": .object(["type": .string("string"), "enum": .array(["add", "replace", "remove", "reorder"].map(JSONValue.string))]),
+                            "operation": .object([
+                                "type": .string("string"),
+                                "enum": .array(["add", "replace", "remove", "reorder"].map(JSONValue.string)),
+                            ]),
                             "fieldPath": .object(["type": .string("string")]),
                             "valueJSON": ProfileSchemas.nullableString,
                             "rationale": .object(["type": .string("string")]),

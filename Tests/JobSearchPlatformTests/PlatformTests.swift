@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+
 @testable import JobSearchPlatform
 
 final class PlatformTests: XCTestCase {
@@ -25,7 +26,8 @@ final class PlatformTests: XCTestCase {
     }
 
     func testHTMLSanitizerRemovesActiveAndRemoteImageContent() throws {
-        let dirty = #"<script>alert(1)</script><h1 id='x'>Role</h1><img src='https://tracker.test/x'><a href='javascript:alert(2)'>Apply</a>"#
+        let dirty =
+            #"<script>alert(1)</script><h1 id='x'>Role</h1><img src='https://tracker.test/x'><a href='javascript:alert(2)'>Apply</a>"#
         let clean = try HTMLSanitizer().sanitize(dirty)
         XCTAssertFalse(clean.contains("script"))
         XCTAssertFalse(clean.contains("tracker.test"))

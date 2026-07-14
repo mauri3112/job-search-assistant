@@ -10,7 +10,8 @@ public struct ScheduleRecurrence: Sendable {
     /// Spring-forward gaps use the next valid local time and repeated times use the first instance.
     public func nextOccurrence(after date: Date, for schedule: SearchSchedule) -> Date? {
         guard schedule.isEnabled,
-              let timeZone = TimeZone(identifier: schedule.timeZoneIdentifier) else { return nil }
+            let timeZone = TimeZone(identifier: schedule.timeZoneIdentifier)
+        else { return nil }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let start = calendar.startOfDay(for: date)
@@ -18,8 +19,9 @@ public struct ScheduleRecurrence: Sendable {
         // Eight days includes the same weekday in the following week when today's time has passed.
         for offset in 0...8 {
             guard let day = calendar.date(byAdding: .day, value: offset, to: start),
-                  let weekday = Weekday(rawValue: calendar.component(.weekday, from: day)),
-                  schedule.weekdays.contains(weekday) else { continue }
+                let weekday = Weekday(rawValue: calendar.component(.weekday, from: day)),
+                schedule.weekdays.contains(weekday)
+            else { continue }
             let anchor = day.addingTimeInterval(-1)
             var components = DateComponents()
             components.calendar = calendar
@@ -27,13 +29,15 @@ public struct ScheduleRecurrence: Sendable {
             components.hour = schedule.localTime.hour
             components.minute = schedule.localTime.minute
             components.second = 0
-            guard let candidate = calendar.nextDate(
-                after: anchor,
-                matching: components,
-                matchingPolicy: .nextTime,
-                repeatedTimePolicy: .first,
-                direction: .forward
-            ), candidate > date else { continue }
+            guard
+                let candidate = calendar.nextDate(
+                    after: anchor,
+                    matching: components,
+                    matchingPolicy: .nextTime,
+                    repeatedTimePolicy: .first,
+                    direction: .forward
+                ), candidate > date
+            else { continue }
 
             // `.nextTime` resolves a missing wall-clock time later on the same civil day.
             let expectedDay = calendar.dateComponents([.era, .year, .month, .day], from: day)

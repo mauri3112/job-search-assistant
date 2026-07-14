@@ -10,13 +10,19 @@ if ! xcodebuild -version >/dev/null 2>&1; then
   exit 2
 fi
 
-rm -rf "${EXPORT_PATH}"
-xcodebuild -exportArchive \
-  -archivePath "${ARCHIVE_PATH}" \
-  -exportPath "${EXPORT_PATH}" \
-  -exportOptionsPlist "${ROOT}/Config/ExportOptions.plist"
-
 APP_PATH="${EXPORT_PATH}/Job Search Assistant.app"
-codesign --verify --deep --strict --verbose=2 "${APP_PATH}"
-spctl --assess --type execute --verbose=2 "${APP_PATH}"
-
+rm -rf "${EXPORT_PATH}"
+mkdir -p "${EXPORT_PATH}"
+if [[ "${UNSIGNED_BUILD:-0}" == "1" ]]; then
+  SOURCE_APP="${ARCHIVE_PATH}/Products/Applications/Job Search Assistant.app"
+  [[ -d "${SOURCE_APP}" ]] || { echo "Archived app not found: ${SOURCE_APP}" >&2; exit 2; }
+  ditto "${SOURCE_APP}" "${APP_PATH}"
+  echo "Exported unsigned app: ${APP_PATH}"
+else
+  xcodebuild -exportArchive \
+    -archivePath "${ARCHIVE_PATH}" \
+    -exportPath "${EXPORT_PATH}" \
+    -exportOptionsPlist "${ROOT}/Config/ExportOptions.plist"
+  codesign --verify --deep --strict --verbose=2 "${APP_PATH}"
+  spctl --assess --type execute --verbose=2 "${APP_PATH}"
+fi

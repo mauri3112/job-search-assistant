@@ -1,7 +1,8 @@
 import Foundation
 
 public enum Weekday: Int, Codable, CaseIterable, Hashable, Sendable {
-    case sunday = 1, monday, tuesday, wednesday, thursday, friday, saturday
+    case sunday = 1
+    case monday, tuesday, wednesday, thursday, friday, saturday
 }
 
 public struct LocalTime: Codable, Hashable, Sendable {

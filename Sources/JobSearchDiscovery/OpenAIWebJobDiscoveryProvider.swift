@@ -7,7 +7,9 @@ public struct OpenAIWebJobDiscoveryProvider: JobDiscoveryProvider, Sendable {
     private let model: String
     private let promptCatalog: PromptCatalog
 
-    public init(structuredOutput: StructuredOutputService, model: String, promptCatalog: PromptCatalog = PromptCatalog()) {
+    public init(
+        structuredOutput: StructuredOutputService, model: String, promptCatalog: PromptCatalog = PromptCatalog()
+    ) {
         self.structuredOutput = structuredOutput
         self.model = model
         self.promptCatalog = promptCatalog
@@ -16,12 +18,12 @@ public struct OpenAIWebJobDiscoveryProvider: JobDiscoveryProvider, Sendable {
     public func discover(using plan: SearchPlan) async throws -> [DiscoveryCandidate] {
         let prompt = try promptCatalog.load(.searchPlan)
         let input = """
-        Search queries: \(plan.queries.joined(separator: " | "))
-        Target titles: \(plan.targetTitles.joined(separator: ", "))
-        Locations: \(plan.locations.joined(separator: ", "))
-        Exclusions: \(plan.excludedTerms.joined(separator: ", "))
-        Return at most \(plan.maximumResults) public job candidates. Discovery snippets are non-authoritative.
-        """
+            Search queries: \(plan.queries.joined(separator: " | "))
+            Target titles: \(plan.targetTitles.joined(separator: ", "))
+            Locations: \(plan.locations.joined(separator: ", "))
+            Exclusions: \(plan.excludedTerms.joined(separator: ", "))
+            Return at most \(plan.maximumResults) public job candidates. Discovery snippets are non-authoritative.
+            """
         let result: StructuredLLMResult<CandidateEnvelope> = try await structuredOutput.generate(
             CandidateEnvelope.self,
             request: LLMRequest(
@@ -36,7 +38,9 @@ public struct OpenAIWebJobDiscoveryProvider: JobDiscoveryProvider, Sendable {
         let canonicalizer = URLCanonicalizer()
         let sourceURLs = Set(result.response.sources.map(\.url))
         return result.value.candidates.prefix(plan.maximumResults).compactMap { candidate in
-            guard let url = URL(string: candidate.url), let canonical = canonicalizer.canonicalize(url), canonical.scheme == "https" else { return nil }
+            guard let url = URL(string: candidate.url), let canonical = canonicalizer.canonicalize(url),
+                canonical.scheme == "https"
+            else { return nil }
             return DiscoveryCandidate(
                 url: canonical,
                 probableTitle: candidate.title,
@@ -81,14 +85,14 @@ public struct OpenAIWebJobDiscoveryProvider: JobDiscoveryProvider, Sendable {
                             "source": .object(["type": .string("string")]),
                             "snippet": nullableString,
                         ]),
-                        "required": .array(["url", "title", "company", "location", "query", "source", "snippet"].map(JSONValue.string)),
+                        "required": .array(
+                            ["url", "title", "company", "location", "query", "source", "snippet"].map(JSONValue.string)),
                         "additionalProperties": .bool(false),
                     ]),
-                ]),
+                ])
             ]),
             "required": .array([.string("candidates")]),
             "additionalProperties": .bool(false),
         ])
     )
 }
-
