@@ -21,6 +21,7 @@ The repository is under active implementation. The reusable Swift package can be
 ```sh
 ./Scripts/bootstrap.sh
 ./Scripts/test.sh
+./Scripts/lint.sh
 ```
 
 The API key is entered in the app and stored only in macOS Keychain. Do not place it in environment files for ordinary app use.
@@ -29,5 +30,4 @@ The API key is entered in the app and stored only in macOS Keychain. Do not plac
 
 Imported files are copied into managed local storage and originals are never modified. SQLite and managed documents remain on the Mac. Selected extracted content is sent to OpenAI only after the user starts an AI operation. API requests set `store: false`.
 
-See [Docs/PRIVACY.md](Docs/PRIVACY.md), [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md), and [Docs/RELEASE.md](Docs/RELEASE.md).
-
+See [Docs/PRIVACY.md](Docs/PRIVACY.md), [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md), [Docs/RELEASE.md](Docs/RELEASE.md), [Docs/TROUBLESHOOTING.md](Docs/TROUBLESHOOTING.md), and [Docs/KNOWN_LIMITATIONS.md](Docs/KNOWN_LIMITATIONS.md).
