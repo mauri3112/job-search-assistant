@@ -622,11 +622,14 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				PRODUCT_MODULE_NAME = JobSearchAssistantUITests;
+				PRODUCT_NAME = JobSearchAssistantUITests;
 				SDKROOT = macosx;
 				TEST_TARGET_NAME = JobSearchAssistant;
 			};
@@ -650,6 +653,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HELPER_BUNDLE_IDENTIFIER)";
+				PRODUCT_MODULE_NAME = JobSearchAssistantScheduler;
 				PRODUCT_NAME = JobSearchAssistantScheduler;
 				SDKROOT = macosx;
 			};
@@ -673,6 +677,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(HELPER_BUNDLE_IDENTIFIER)";
+				PRODUCT_MODULE_NAME = JobSearchAssistantScheduler;
 				PRODUCT_NAME = JobSearchAssistantScheduler;
 				SDKROOT = macosx;
 			};
@@ -684,11 +689,14 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				PRODUCT_MODULE_NAME = JobSearchAssistantUITests;
+				PRODUCT_NAME = JobSearchAssistantUITests;
 				SDKROOT = macosx;
 				TEST_TARGET_NAME = JobSearchAssistant;
 			};
@@ -700,13 +708,16 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				PRODUCT_MODULE_NAME = JobSearchAssistantTests;
+				PRODUCT_NAME = JobSearchAssistantTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JobSearchAssistant.app/Contents/MacOS/JobSearchAssistant";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Job Search Assistant.app/Contents/MacOS/Job Search Assistant";
 			};
 			name = Debug;
 		};
@@ -783,13 +794,16 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				PRODUCT_MODULE_NAME = JobSearchAssistantTests;
+				PRODUCT_NAME = JobSearchAssistantTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JobSearchAssistant.app/Contents/MacOS/JobSearchAssistant";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Job Search Assistant.app/Contents/MacOS/Job Search Assistant";
 			};
 			name = Release;
 		};

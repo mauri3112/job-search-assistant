@@ -21,14 +21,17 @@ final class StructuredOutputServiceTests: XCTestCase {
         )
         XCTAssertEqual(result.value, Probe(ok: true))
         XCTAssertTrue(result.repaired)
-        XCTAssertEqual(await provider.callCount(), 2)
+        let callCount = await provider.callCount()
+        XCTAssertEqual(callCount, 2)
     }
 
     func testTokenBudgetUsesActualUsage() async {
         let gate = TokenBudgetGate(maximumTokens: 100)
-        XCTAssertTrue(await gate.admit(estimatedTokens: 80))
+        let initialAdmission = await gate.admit(estimatedTokens: 80)
+        XCTAssertTrue(initialAdmission)
         await gate.record(LLMUsage(totalTokens: 75))
-        XCTAssertFalse(await gate.admit(estimatedTokens: 30))
+        let laterAdmission = await gate.admit(estimatedTokens: 30)
+        XCTAssertFalse(laterAdmission)
     }
 }
 

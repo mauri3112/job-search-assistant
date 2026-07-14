@@ -86,6 +86,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: JobSearchAssistantScheduler
+        PRODUCT_MODULE_NAME: JobSearchAssistantScheduler
         PRODUCT_BUNDLE_IDENTIFIER: $(HELPER_BUNDLE_IDENTIFIER)
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Job Search Assistant Scheduler
@@ -117,6 +118,12 @@ targets:
     configFiles:
       Debug: Config/Debug.xcconfig
       Release: Config/Release.xcconfig
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_MODULE_NAME: JobSearchAssistantTests
+        PRODUCT_NAME: JobSearchAssistantTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Job Search Assistant.app/Contents/MacOS/Job Search Assistant"
     dependencies:
       - target: JobSearchAssistant
 
@@ -129,6 +136,11 @@ targets:
     configFiles:
       Debug: Config/Debug.xcconfig
       Release: Config/Release.xcconfig
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_MODULE_NAME: JobSearchAssistantUITests
+        PRODUCT_NAME: JobSearchAssistantUITests
     dependencies:
       - target: JobSearchAssistant
 
@@ -149,4 +161,3 @@ schemes:
       config: Debug
     archive:
       config: Release
-

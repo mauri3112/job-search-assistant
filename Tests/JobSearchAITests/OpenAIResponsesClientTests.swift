@@ -38,7 +38,8 @@ final class OpenAIResponsesClientTests: XCTestCase {
 
         XCTAssertEqual(result.usage.totalTokens, 17)
         XCTAssertEqual(result.sources.map(\.url.absoluteString), ["https://example.com/job"])
-        let request = try XCTUnwrap(await transport.lastRequest())
+        let capturedRequest = await transport.lastRequest()
+        let request = try XCTUnwrap(capturedRequest)
         let body = try XCTUnwrap(request.httpBody)
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
         XCTAssertEqual(object["store"] as? Bool, false)

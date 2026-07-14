@@ -24,7 +24,7 @@ The repository contains the native application, login-item helper, reusable pack
 ./Scripts/lint.sh
 ```
 
-Without full Xcode, `Scripts/test.sh` still builds the package, runs the persistence/security validation executable, and strictly type-checks both native targets against the macOS SDK. It reports the XCTest/UI skip explicitly.
+Without full Xcode, `Scripts/test.sh` still builds the package, runs the persistence/security validation executable, and strictly type-checks both native targets against the macOS SDK. With full Xcode, it also runs package and native app tests and compiles the UI-test target. Executing UI tests requires Apple Development signing.
 
 The API key is entered in the app and stored only in macOS Keychain. Do not place it in environment files for ordinary app use.
 

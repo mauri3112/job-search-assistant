@@ -15,6 +15,8 @@ public struct DefaultApplicationPreparationService: ApplicationPreparationServic
             guard names.insert(key).inserted else {
                 throw ApplicationPackageError.duplicateFilename(name)
             }
+        }
+        for document in request.documents {
             guard FileManager.default.fileExists(atPath: document.sourceURL.path) else {
                 throw ApplicationPackageError.missingSource(document.sourceURL.lastPathComponent)
             }

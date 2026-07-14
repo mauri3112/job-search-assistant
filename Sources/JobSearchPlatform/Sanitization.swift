@@ -29,7 +29,7 @@ public enum PublicURLSanitizer {
             components.password == nil,
             let host = components.host?.lowercased(),
             !host.isEmpty,
-            !isPrivateOrLocal(host)
+            !isPrivateOrLocal(host.trimmingCharacters(in: CharacterSet(charactersIn: "[]")))
         else { return nil }
         components.fragment = nil
         components.host = host
