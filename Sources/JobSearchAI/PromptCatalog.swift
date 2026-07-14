@@ -28,7 +28,8 @@ public struct PromptCatalog: Sendable {
     public init() {}
 
     public func load(_ kind: PromptKind) throws -> PromptTemplate {
-        guard let url = Bundle.module.url(forResource: kind.rawValue, withExtension: "md", subdirectory: "Prompts") else {
+        guard let url = Bundle.module.url(forResource: kind.rawValue, withExtension: "md", subdirectory: "Prompts")
+                ?? Bundle.module.url(forResource: kind.rawValue, withExtension: "md") else {
             throw LLMProviderError.invalidRequest("Prompt resource is missing: \(kind.rawValue).")
         }
         let text = try String(contentsOf: url, encoding: .utf8)
@@ -60,4 +61,3 @@ public struct ModelCapabilityManifest: Sendable {
         return nil
     }
 }
-
