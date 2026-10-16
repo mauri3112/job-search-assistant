@@ -10,3 +10,7 @@
 - Run `./Scripts/test.sh` before handoff. Run Xcode validation too when full Xcode is available.
 - Only the integration lead changes `Package.swift`, `project.yml`, entitlements, xcconfig files, and migration ordering.
 
+## Solo development workflow
+
+- This is a solo developer project. Commit and push completed changes directly to `main` unless the user specifies a different branch or workflow.
+- Always have a review subagent check the changes before pushing. Address its findings and complete the relevant checks before the push.
