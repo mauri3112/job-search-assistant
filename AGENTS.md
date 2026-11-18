@@ -1,5 +1,9 @@
 # Repository guidance
 
+## App platforms
+
+Build and test the native app on macOS.
+
 - Never add real CVs, recommendation letters, certificates, API keys, signing credentials, or copied job pages containing personal data.
 - Keep the app buildable after every vertical slice.
 - Views must not access GRDB, Keychain, URLSession, or the filesystem directly.
